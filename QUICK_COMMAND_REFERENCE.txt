@@ -1,0 +1,296 @@
+================================================================================
+COMPLETE COMMAND SEQUENCE - COPY & PASTE READY
+Visual Studio Code - Environment Setup & Orchestration
+================================================================================
+
+SITUATION:
+  Python 3.10.6 fresh install
+  venv cleared
+  Dependencies missing
+  Stable Diffusion needs launch
+
+GOAL:
+  Restore full orchestration in 30-45 minutes
+
+================================================================================
+QUICK REFERENCE - EXACT COMMANDS
+================================================================================
+
+PART 1: ENVIRONMENT SETUP (10-15 MINUTES)
+================================================================================
+
+TERMINAL 1 - Run in VS Code terminal or PowerShell:
+
+  # Step 1: Navigate to project
+  cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+
+  # Step 2: Verify Python
+  python --version
+
+  # Step 3: Create virtual environment
+  python -m venv venv
+
+  # Step 4: Activate virtual environment (PowerShell)
+  .\venv\Scripts\Activate.ps1
+
+  # Step 5: Upgrade pip and tools
+  python -m pip install --upgrade pip setuptools wheel
+
+  # Step 6: Install PyTorch with CUDA 12.1 (CRITICAL - exact command)
+  python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+  # Step 7: Install requests library
+  python -m pip install requests --upgrade
+
+  # Step 8: Install core dependencies
+  python -m pip install numpy pillow edge-tts moviepy psutil --upgrade
+
+  # Step 9: Install from requirements.txt
+  python -m pip install -r requirements.txt --upgrade
+
+  # Step 10: Verify environment
+  python check_environment.py
+
+================================================================================
+PART 2: LOCATE & LAUNCH STABLE DIFFUSION (5 MINUTES)
+================================================================================
+
+TERMINAL 2 (NEW) - Keep TERMINAL 1 open:
+
+  # Step 1: Find webui-user.bat
+  Get-ChildItem -Path $env:USERPROFILE -Recurse -Filter "webui-user.bat" -ErrorAction SilentlyContinue | Select-Object -First 1
+
+  # Step 2: Navigate to SD directory (update path if different from output above)
+  cd "$env:USERPROFILE\stable-diffusion-webui"
+
+  # Step 3: Launch Stable Diffusion
+  .\webui-user.bat
+
+  # IMPORTANT: DO NOT CLOSE THIS WINDOW
+  # Wait for message: "Running on http://127.0.0.1:7860"
+  # Startup time: 1-3 minutes
+
+================================================================================
+PART 3: VERIFY SERVICES (5 MINUTES)
+================================================================================
+
+TERMINAL 3 (NEW) - Keep TERMINALS 1 & 2 open:
+
+  # Step 1: Navigate to project
+  cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+
+  # Step 2: Activate venv
+  .\venv\Scripts\Activate.ps1
+
+  # Step 3: Check port 7860 (Stable Diffusion)
+  Test-NetConnection -ComputerName localhost -Port 7860 -InformationLevel Quiet
+
+  # Expected: True
+  # If False: Wait for webui-user.bat to finish loading
+
+  # Step 4: Check port 11434 (Ollama)
+  Test-NetConnection -ComputerName localhost -Port 11434 -InformationLevel Quiet
+
+  # Expected: True
+  # If False: Start Ollama (ollama serve in another terminal)
+
+  # Step 5: Test API endpoints
+  python -c "import requests; r = requests.get('http://localhost:7860/api/sd-models', timeout=10); print(f'Status: {r.status_code}')"
+
+  # Expected: Status: 200
+
+  # Step 6: Run orchestration verification
+  python verify_orchestration.py
+
+  # Expected: Both services showing [OK]
+
+================================================================================
+PART 4: RESUME ORCHESTRATION (2 COMMANDS)
+================================================================================
+
+TERMINAL 3 (continuing):
+
+  # Step 1: Verify setup (if setup_stable_diffusion.py hasn't run)
+  python setup_stable_diffusion.py
+
+  # Wait for: "[OK] Service: Running on http://127.0.0.1:7860"
+
+  # Step 2: Generate your first video
+  python auto_generate.py "haunted mansion mystery"
+
+  # Expected output:
+  # [DETECT] Ollama detected
+  # [DETECT] Stable Diffusion detected
+  # [SCRIPT] Generating script...
+  # [IMAGE] Generating scene 1...
+  # [AUDIO] Generating narration...
+  # [ASSEMBLE] Building video...
+  # [EXPORT] Writing final video...
+  # Success! Video in ./output/
+
+================================================================================
+ALL COMMANDS IN ONE BLOCK (For reference)
+================================================================================
+
+COPY EACH SECTION IN ORDER:
+
+--- SECTION 1: Environment Setup ---
+cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+python --version
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+python -m pip install requests --upgrade
+python -m pip install numpy pillow edge-tts moviepy psutil --upgrade
+python -m pip install -r requirements.txt --upgrade
+python check_environment.py
+
+--- SECTION 2: Launch Stable Diffusion (NEW TERMINAL) ---
+Get-ChildItem -Path $env:USERPROFILE -Recurse -Filter "webui-user.bat" -ErrorAction SilentlyContinue | Select-Object -First 1
+cd "$env:USERPROFILE\stable-diffusion-webui"
+.\webui-user.bat
+[WAIT FOR: "Running on http://127.0.0.1:7860"]
+
+--- SECTION 3: Verify & Orchestrate (ANOTHER NEW TERMINAL) ---
+cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+.\venv\Scripts\Activate.ps1
+Test-NetConnection -ComputerName localhost -Port 7860 -InformationLevel Quiet
+Test-NetConnection -ComputerName localhost -Port 11434 -InformationLevel Quiet
+python verify_orchestration.py
+python setup_stable_diffusion.py
+python auto_generate.py "haunted mansion mystery"
+
+================================================================================
+KEY POINTS
+================================================================================
+
+1. VIRTUAL ENVIRONMENT
+   ✓ Activate BEFORE installing packages
+   ✓ Keep it activated for all commands
+   ✓ Never skip activation step
+
+2. PYTORCH CUDA 12.1
+   ✓ Use EXACT command with --index-url
+   ✓ Do NOT modify the URL
+   ✓ This ensures cu121 compatibility
+   ✓ Large download (2-3GB), be patient
+
+3. REQUESTS LIBRARY
+   ✓ Must install after venv activation
+   ✓ Verify with: python -c "import requests; print(requests.__version__)"
+
+4. STABLE DIFFUSION LAUNCH
+   ✓ KEEP TERMINAL OPEN
+   ✓ Wait for "Running on http://127.0.0.1:7860"
+   ✓ Do NOT close window
+   ✓ Minimizing is OK
+
+5. MULTIPLE TERMINALS
+   ✓ Terminal 1: Environment setup
+   ✓ Terminal 2: Stable Diffusion (keep open)
+   ✓ Terminal 3: Verification & orchestration
+
+6. TIMEOUTS
+   ✓ Normal for first setup
+   ✓ PyTorch download: 5-15 minutes
+   ✓ WebUI startup: 1-3 minutes
+   ✓ Model loading: Can take longer
+   ✓ Be patient - don't interrupt
+
+================================================================================
+EXPECTED OUTPUT TIMELINE
+================================================================================
+
+T=0:00   │ Start environment setup
+T=0:30   │ pip upgraded
+T=5:00   │ PyTorch installing (large download)
+T=15:00  │ PyTorch complete
+T=18:00  │ All packages installed
+T=20:00  │ Check environment passes
+T=20:30  │ Launch webui-user.bat
+T=22:00  │ WebUI window opens
+T=23:00  │ Port 7860 responding
+T=25:00  │ Verification passes
+T=30:00  │ Video generation begins
+T=40:00  │ First video complete!
+
+================================================================================
+TROUBLESHOOTING COMMANDS
+================================================================================
+
+If something fails, try these diagnostic commands:
+
+Check Python:
+  python --version
+  where python
+
+Check venv activation:
+  python -c "import sys; print(sys.prefix)"
+  (Should show: ...venv path)
+
+Check requests installed:
+  python -c "import requests; print(requests.__version__)"
+
+Check torch installation:
+  python -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"
+
+Check ports:
+  Test-NetConnection -ComputerName localhost -Port 7860
+  Test-NetConnection -ComputerName localhost -Port 11434
+
+Test API manually:
+  python -c "import requests; print(requests.get('http://localhost:7860/api/sd-models', timeout=10).status_code)"
+
+Find webui-user.bat:
+  Get-ChildItem -Path $env:USERPROFILE -Recurse -Filter "webui-user.bat"
+
+Test Ollama:
+  curl http://localhost:11434/api/tags
+
+Test Stable Diffusion:
+  curl http://localhost:7860/api/sd-models
+
+================================================================================
+YOUR SUCCESS CRITERIA
+================================================================================
+
+After completing all steps, you should have:
+
+✓ Python 3.10.6 in activated venv
+✓ PyTorch installed from cu121 index
+✓ requests library verified working
+✓ All dependencies installed (check_environment.py shows all OK)
+✓ Stable Diffusion running on port 7860
+✓ Ollama running on port 11434
+✓ Both ports responding to API requests
+✓ verify_orchestration.py shows both services [OK]
+✓ First video generated and saved to ./output/
+
+When all ✓ are complete: YOU ARE READY FOR PRODUCTION
+
+================================================================================
+KEEP SERVICES WARM FOR BATCH GENERATION
+================================================================================
+
+After first video:
+
+Terminal 1: CLOSE (environment setup done)
+Terminal 2: KEEP OPEN (webui-user.bat - Stable Diffusion)
+Terminal 3: Continue running videos
+
+To generate more videos:
+
+  python auto_generate.py "topic 1"
+  python auto_generate.py "topic 2"
+  python auto_generate.py "topic 3"
+
+Each video: 3-6 minutes (warm services)
+Or use batch: run_full_pipeline.bat "topic"
+
+Your orchestration loop is now fully restored! 🚀🎬
+
+---
+Status: COMPLETE COMMAND REFERENCE
+Last Updated: 2025-06-01
+Ready: Execute sections in order

@@ -1,0 +1,297 @@
+================================================================================
+FULLY AUTOMATED PIPELINE - COMMAND REFERENCE
+Your Single Command to Rule Them All
+================================================================================
+
+YOUR MAIN COMMAND:
+
+    run_full_pipeline.bat "haunted mansion mystery"
+
+Copy and paste that exactly. Replace the topic as desired.
+
+================================================================================
+HOW TO RUN (3 Options)
+================================================================================
+
+OPTION 1: FROM DESKTOP (Easiest)
+
+  1. Navigate to: C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory
+  2. Find: run_full_pipeline.bat
+  3. Right-click → "Open with" → Command Prompt / PowerShell
+  4. Type: run_full_pipeline.bat "your topic"
+  5. Press Enter
+
+OPTION 2: FROM COMMAND PROMPT
+
+  1. Open Command Prompt
+  2. Type: cd C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory
+  3. Type: run_full_pipeline.bat "your topic"
+  4. Press Enter
+
+OPTION 3: FROM WINDOWS TERMINAL (PowerShell)
+
+  1. Open Windows Terminal
+  2. Type: cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+  3. Type: .\run_full_pipeline.bat "your topic"
+  4. Press Enter
+
+================================================================================
+COMMAND EXAMPLES
+================================================================================
+
+DEFAULT (No Topic Specified):
+
+  run_full_pipeline.bat
+
+SPECIFIC TOPICS:
+
+  Horror/Mystery:
+    run_full_pipeline.bat "abandoned hospital at night"
+    run_full_pipeline.bat "cursed ancient tomb"
+    run_full_pipeline.bat "mysterious fog in forest"
+
+  Sci-Fi:
+    run_full_pipeline.bat "alien spaceship discovery"
+    run_full_pipeline.bat "space station malfunction"
+    run_full_pipeline.bat "futuristic city ruins"
+
+  Nature/Adventure:
+    run_full_pipeline.bat "deep sea creatures glowing"
+    run_full_pipeline.bat "northern lights over mountains"
+    run_full_pipeline.bat "volcano eruption"
+
+  Fantasy:
+    run_full_pipeline.bat "dragon's treasure hoard"
+    run_full_pipeline.bat "enchanted forest kingdom"
+    run_full_pipeline.bat "magical crystal cavern"
+
+BATCH GENERATION (Multiple Videos):
+
+  run_full_pipeline.bat "topic 1"
+  run_full_pipeline.bat "topic 2"
+  run_full_pipeline.bat "topic 3"
+
+================================================================================
+WHAT HAPPENS (Timeline)
+================================================================================
+
+Phase 1: Environment Check (5 seconds)
+  You see:
+    [CHECK] Verifying Python installation...
+    [OK] Python 3.12.10 found
+    [CHECK] Verifying configuration file...
+    [OK] config.json found
+    [OK] All environment checks passed!
+
+Phase 2: Auto-Launch Services (10-15 seconds)
+  You see:
+    [SERVICE] Checking Ollama...
+    [START] Ollama launched in minimized window
+    [SERVICE] Checking Stable Diffusion WebUI...
+    [START] Stable Diffusion WebUI launched in minimized window
+    [INFO] Service startup phase complete
+  
+  Taskbar: Two new minimized windows appear
+
+Phase 3: Health Checks (1-3 minutes)
+  You see:
+    [CHECK] Waiting for Ollama port 11434...
+    [WAIT] Attempt 1: Port 11434 not ready...
+    [WAIT] Attempt 2: Port 11434 not ready...
+    [OK] Ollama port 11434 is responding!
+    [CHECK] Waiting for Stable Diffusion port 7860...
+    [OK] Stable Diffusion port 7860 is responding!
+    [OK] Health checks complete!
+
+Phase 4: Pre-Flight Verification (5 seconds)
+  You see:
+    [OK] Ollama is configured
+    [OK] Stable Diffusion is configured
+    [OK] Topic: haunted mansion mystery
+    [OK] Output directory: C:\...\output\
+
+Phase 5: Video Generation (5-10 minutes first run, 3-6 min after)
+  You see:
+    [EXEC] Running: python auto_generate.py "haunted mansion mystery"
+    [DETECT] Checking Ollama...
+    [DETECT] Checking Stable Diffusion...
+    [SCRIPT] Generating script...
+    [IMAGE] Generating scene 1...
+    [AUDIO] Generating narration...
+    [ASSEMBLE] Building scene video...
+    ... (continues for each scene) ...
+    [EXPORT] Writing final video...
+    
+    SUCCESS! VIDEO GENERATION COMPLETE
+    [OK] Video generation completed successfully!
+    [OK] Check output directory: C:\...\output\
+
+Final Result:
+  Video file: ./output/YYYYMMDD_HHMMSS_final.mp4
+  Size: 150-300 MB
+  Status: Ready for YouTube/TikTok/Instagram upload
+
+================================================================================
+EXPECTED TIMING
+================================================================================
+
+FIRST RUN (Cold Services):
+  Time: 8-13 minutes total
+  
+  0:00 - Start
+  0:05 - Environment checks
+  0:15 - Services launching
+  1:00 - Ollama ready
+  2:00 - Stable Diffusion ready
+  2:30 - Health checks pass
+  3:00 - Dependencies installing (if needed)
+  5:00 - Video generation starts
+  10:00 - Video complete
+
+SECOND RUN (Warm Services):
+  Time: 3-6 minutes total
+  
+  0:00 - Start
+  0:05 - Environment checks
+  0:10 - Services already running
+  0:30 - Health checks pass (immediate)
+  1:00 - Video generation starts
+  6:00 - Video complete
+
+THIRD+ RUNS (Very Warm):
+  Time: 3-5 minutes total
+  Services ready instantly, generation only
+
+================================================================================
+SUCCESS INDICATORS
+================================================================================
+
+You'll know it's working when you see:
+
+✓ "[OK] Python X.X.X found"
+✓ "[OK] All environment checks passed!"
+✓ "[START] Ollama launched in minimized window"
+✓ "[START] Stable Diffusion WebUI launched in minimized window"
+✓ Two new windows in taskbar (Ollama Service, SD WebUI)
+✓ "[OK] Port 11434 is responding!"
+✓ "[OK] Port 7860 is responding!"
+✓ "[OK] Health checks complete!"
+✓ "[SCRIPT] Generating script..."
+✓ "[IMAGE] Generating scene..."
+✓ "[AUDIO] Generating narration..."
+✓ "[ASSEMBLE] Building scene video..."
+✓ "[EXPORT] Writing final video..."
+✓ "SUCCESS! VIDEO GENERATION COMPLETE"
+✓ "[OK] Video generation completed successfully!"
+
+Final check:
+  ✓ File appears in ./output/ directory
+  ✓ File size: 150-300 MB (typical)
+  ✓ File format: MP4
+  ✓ Ready to upload immediately
+
+================================================================================
+FILE LOCATIONS
+================================================================================
+
+INPUT:
+  Batch file: C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory\run_full_pipeline.bat
+  Config: C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory\config.json
+  Topic: Specified in command
+
+BACKGROUND SERVICES:
+  Ollama: ollama serve (port 11434)
+  Stable Diffusion: python launch.py (port 7860)
+  Location: %USERPROFILE%\stable-diffusion-webui\
+
+OUTPUT:
+  Video: ./output/YYYYMMDD_HHMMSS_final.mp4
+  Script: ./output/YYYYMMDD_HHMMSS_script.txt
+  Log: ./setup_log.txt (current directory)
+  Assets: ./assets/ (working files, auto-cleaned)
+
+================================================================================
+TROUBLESHOOTING QUICK FIXES
+================================================================================
+
+If you see "Python not found!"
+  → Install Python 3.8+ from https://www.python.org/downloads/
+  → Restart batch file
+
+If you see "Ollama not installed"
+  → Download from https://ollama.ai
+  → Install it
+  → Restart batch file (will auto-launch)
+
+If you see "Stable Diffusion not installed"
+  → Clone from GitHub (command shown in warning)
+  → Place in %USERPROFILE%\stable-diffusion-webui\
+  → Restart batch file (will auto-launch)
+
+If port check times out
+  → Normal - services may be slow
+  → Batch continues and retries during generation
+  → Check taskbar for service windows
+
+If generation fails
+  → Check setup_log.txt for error details
+  → Verify services running (Ollama, SD in taskbar)
+  → Try restarting services and retry batch file
+
+If very slow (1-2 min per scene)
+  → Normal for integrated graphics
+  → Speed up: Edit config.json, reduce "steps": 25 → 20
+
+If out of memory
+  → Close other applications
+  → Edit config.json, reduce "steps" to 20
+  → Restart system
+
+================================================================================
+YOUR COMPLETE COMMAND SUMMARY
+================================================================================
+
+MAIN COMMAND:
+
+    run_full_pipeline.bat "your topic here"
+
+WHAT IT DOES:
+  1. ✓ Checks environment (Python, files, config)
+  2. ✓ Auto-launches Ollama (minimized window)
+  3. ✓ Auto-launches Stable Diffusion (minimized window)
+  4. ✓ Waits for port 11434 (Ollama health check)
+  5. ✓ Waits for port 7860 (Stable Diffusion health check)
+  6. ✓ Generates video automatically
+  7. ✓ Saves to ./output/YYYYMMDD_HHMMSS_final.mp4
+
+TIMING:
+  First video: 8-13 minutes
+  Warm videos: 3-6 minutes
+
+OUTPUT:
+  Resolution: 1280x720 (720p)
+  Format: MP4 (H.264 + AAC)
+  Ready: For immediate upload (no editing)
+
+NEXT VIDEOS:
+  Keep services running (minimized windows in taskbar)
+  Re-run command with new topic
+  Get videos 50-70% faster (warm services)
+
+================================================================================
+YOU'RE READY
+================================================================================
+
+Your fully automated pipeline is complete and ready.
+
+Execute this command:
+
+    run_full_pipeline.bat "haunted mansion mystery"
+
+Your video will be ready in 5-10 minutes.
+
+That's your complete, fully automated, production-ready video pipeline! 🎬
+
+---
+Status: READY
+Version: Fully Automated with Health Checks

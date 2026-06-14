@@ -1,0 +1,344 @@
+================================================================================
+STABLE DIFFUSION - IMMEDIATE ACTION GUIDE
+Your system is broken. Here's how to fix it in 30 minutes.
+================================================================================
+
+CURRENT STATUS:
+  ✓ Ollama: RUNNING (port 11434 - script generation)
+  ✗ Stable Diffusion: NOT FOUND (port 7860 - image generation NEEDED)
+  ✗ Pipeline: BROKEN (cannot generate videos without SD)
+
+YOUR GOAL:
+  Get Stable Diffusion running on port 7860, then restore video generation
+
+TIME ESTIMATE:
+  Setup script: 2-3 minutes
+  Installation: 5-15 minutes (depends on internet speed)
+  Startup: 1-3 minutes (models loading)
+  First video: 5-10 minutes
+  TOTAL: 20-30 minutes
+
+================================================================================
+STEP 1: RUN AUTOMATED SETUP (2 COMMANDS - 2 MINUTES)
+================================================================================
+
+Open PowerShell or Command Prompt and run:
+
+    cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+    python setup_stable_diffusion.py
+
+What happens:
+  [INFO] Phase 1: Checks if already installed
+  [INFO] Phase 2: Clones GitHub repository (~7GB)
+  [INFO] Phase 3: Launches webui-user.bat
+  [INFO] Phase 4: Waits for port 7860 to respond
+  [INFO] Phase 5: Verifies API endpoints
+
+Expected output (on success):
+  [OK] Installation: Complete
+  [OK] Location: C:\Users\kajal\stable-diffusion-webui
+  [OK] Service: Running on http://localhost:7860
+  [OK] API: Responding on port 7860
+
+If it fails with "Git not found":
+  Download Git: https://git-scm.com/download/win
+  Install with default settings
+  Restart terminal
+  Retry python setup_stable_diffusion.py
+
+================================================================================
+STEP 2: WAIT FOR INSTALLATION (5-15 MINUTES - AUTOMATIC)
+================================================================================
+
+The script will:
+  ✓ Download repository from GitHub
+  ✓ Extract files to: C:\Users\kajal\stable-diffusion-webui
+  ✓ Launch webui-user.bat automatically
+  ✓ Wait for service to start (1-3 minutes for model loading)
+  ✓ Verify port 7860 is responding
+  ✓ Return SUCCESS or FAIL message
+
+During this time:
+  - A new window may open (WebUI interface - can minimize)
+  - Console will show: "[WAIT] Attempt X: Waiting for port 7860..."
+  - Be patient - models are loading from disk/downloading
+
+On slow internet:
+  - May take 15+ minutes to download (~7GB)
+  - This is NORMAL
+  - Do NOT interrupt or close the window
+
+================================================================================
+STEP 3: VERIFY SUCCESS (INSTANT CHECK)
+================================================================================
+
+After script completes, you should see:
+
+    ✓ Installation: Complete
+    ✓ Location: C:\Users\kajal\stable-diffusion-webui
+    ✓ Service: Running on http://localhost:7860
+    ✓ API: Responding on port 7860
+
+If you see this: ✓ PROCEED TO STEP 4
+
+If you see "[WARN]" messages: Services still loading, wait and retry
+
+If you see "[FAIL]": Check the troubleshooting section below
+
+================================================================================
+STEP 4: RESTORE YOUR PIPELINE (1 COMMAND)
+================================================================================
+
+Once Stable Diffusion is running, generate your first video:
+
+    python auto_generate.py "haunted mansion mystery"
+
+OR use the batch automation:
+
+    run_full_pipeline.bat "haunted mansion mystery"
+
+What happens:
+  [DETECT] Checks Ollama (✓ already running)
+  [DETECT] Checks Stable Diffusion (✓ now available)
+  [SCRIPT] Generates screenplay using Ollama
+  [IMAGE] Generates images using Stable Diffusion
+  [AUDIO] Generates narration using Edge-TTS
+  [ASSEMBLE] Creates video with Ken Burns effects
+  [EXPORT] Encodes final MP4
+
+Timing:
+  First video: 5-10 minutes
+  Subsequent videos: 3-6 minutes (warm services)
+
+Output:
+  Location: ./output/YYYYMMDD_HHMMSS_final.mp4
+  Ready: For YouTube/TikTok/Instagram upload (no editing needed)
+
+================================================================================
+WHAT'S HAPPENING BEHIND THE SCENES
+================================================================================
+
+ORCHESTRATION RESTORED:
+
+  1. Port 11434 (Ollama) ───→ Script Generation
+  2. Port 7860 (Stable Diffusion) ───→ Image Generation
+  3. Edge-TTS ───→ Audio Narration
+  4. MoviePy ───→ Video Assembly
+  5. Output ───→ ./output/FINAL_VIDEO.mp4
+
+PORT HEALTH CHECKS:
+
+  Batch file (run_full_pipeline.bat) verifies:
+    ✓ Port 11434 responding (Ollama)
+    ✓ Port 7860 responding (Stable Diffusion)
+    Before starting video generation
+
+SERVICE AUTO-RESTART:
+
+  If services die during generation:
+    ✓ Batch file detects failure
+    ✓ Attempts automatic restart
+    ✓ Continues pipeline
+
+YOUR SYSTEM IS SELF-HEALING:
+
+  - Services run in background
+  - Can be minimized (taskbar)
+  - Survive system sleep
+  - Persist across multiple video generations
+
+================================================================================
+IF SOMETHING GOES WRONG
+================================================================================
+
+ERROR: "Git not found!"
+
+  Solution:
+    1. Download: https://git-scm.com/download/win
+    2. Install (default settings OK)
+    3. Restart terminal
+    4. Retry: python setup_stable_diffusion.py
+
+ERROR: "Clone failed" or downloads very slowly
+
+  Cause: Network issue (this is a 7GB download)
+  Solution:
+    1. Check internet connection
+    2. Retry the setup script
+    3. If still fails after 20 minutes, use manual setup:
+       
+       Download ZIP: https://github.com/AUTOMATIC1111/stable-diffusion-webui/archive/refs/heads/master.zip
+       Extract to: C:\Users\kajal\stable-diffusion-webui
+       Then manually run: .\webui-user.bat
+
+ERROR: "Timeout waiting for port 7860"
+
+  Cause: Service taking longer to load (normal on first run)
+  Solution:
+    1. Check if webui-user.bat window is open
+    2. Wait 2-3 minutes longer (models loading from disk)
+    3. Look for message: "Running on http://localhost:7860"
+    4. Once you see that message, the service is ready
+
+ERROR: "Service verification failed"
+
+  Cause: Endpoint not responding yet
+  Solution:
+    1. Verify webui-user.bat is still running
+    2. Check Task Manager for python.exe processes
+    3. Wait 1-2 more minutes
+    4. Manually verify: Open browser to http://localhost:7860
+    5. If web interface loads: Service IS running, try again
+
+ERROR: "Port already in use"
+
+  Cause: Another application using port 7860
+  Solution:
+    1. PowerShell: Get-Process -Id (Get-NetTCPConnection -LocalPort 7860).OwningProcess
+    2. Stop the application or change its port
+    3. Or: Stop-Process -Id XXXX (replace XXXX with process ID)
+
+ERROR: Video generation still fails
+
+  Cause: Services not detected or communication failure
+  Solution:
+    1. Check setup_log.txt for detailed error
+    2. Verify both running: tasklist | findstr ollama
+    3. Verify both running: tasklist | findstr python
+    4. Test ports manually:
+       
+       Test Ollama: curl http://localhost:11434/api/tags
+       Test SD: curl http://localhost:7860/api/sd-models
+    5. If tests fail, restart services
+    6. Retry video generation
+
+================================================================================
+KEEP SERVICES RUNNING BETWEEN VIDEOS
+================================================================================
+
+For fastest subsequent video generation:
+
+DON'T CLOSE:
+  ✗ Ollama console window
+  ✗ Stable Diffusion (webui-user.bat) window
+
+DO MINIMIZE:
+  ✓ Keep both in taskbar (minimize but running)
+  ✓ Services stay "warm"
+  ✓ Next videos: 50% faster (3-6 min instead of 5-10 min)
+
+WHEN DONE FOR THE DAY:
+  Close both windows to free up system resources
+
+RESTART NEXT TIME:
+  Setup script detects if running
+  Auto-starts if not already running
+  Simple as: python setup_stable_diffusion.py (next time)
+
+================================================================================
+QUICK VERIFICATION COMMANDS
+================================================================================
+
+These PowerShell commands verify your system is ready:
+
+TEST OLLAMA PORT:
+
+  Test-NetConnection -ComputerName localhost -Port 11434
+
+  Expected: TcpTestSucceeded = True
+
+TEST STABLE DIFFUSION PORT:
+
+  Test-NetConnection -ComputerName localhost -Port 7860
+
+  Expected: TcpTestSucceeded = True
+
+TEST OLLAMA API:
+
+  (Invoke-WebRequest -Uri "http://localhost:11434/api/tags").StatusCode
+
+  Expected: 200
+
+TEST STABLE DIFFUSION API:
+
+  (Invoke-WebRequest -Uri "http://localhost:7860/api/sd-models").StatusCode
+
+  Expected: 200
+
+IF BOTH PORTS RESPOND:
+  ✓ Your orchestration loop is restored
+  ✓ You can generate videos
+  ✓ System is ready
+
+================================================================================
+YOUR COMPLETE WORKFLOW (AFTER SETUP)
+================================================================================
+
+EVERY TIME YOU WANT TO GENERATE VIDEOS:
+
+1. Check services running:
+   
+   tasklist | findstr ollama
+   tasklist | findstr python
+
+2. Generate video:
+   
+   run_full_pipeline.bat "your topic"
+
+3. Wait 5-10 minutes (first) or 3-6 minutes (warm)
+
+4. Check output:
+   
+   .\output\
+
+5. Upload video to YouTube/TikTok/Instagram
+
+That's it! Your complete automated pipeline is now working.
+
+================================================================================
+ESTIMATED TIME TO COMPLETION
+================================================================================
+
+SETUP SCRIPT: 2 minutes
+  (Checks and launches setup)
+
+INSTALLATION: 5-15 minutes
+  (Downloads ~7GB from GitHub)
+
+STARTUP: 1-3 minutes
+  (Models load, service initializes)
+
+FIRST VIDEO: 5-10 minutes
+  (Full generation pipeline)
+
+TOTAL: 20-30 minutes
+
+YOUR SYSTEM WILL THEN BE:
+  ✓ Fully operational
+  ✓ Fully automated
+  ✓ Self-healing
+  ✓ Ready for batch generation
+
+================================================================================
+LET'S GO!
+================================================================================
+
+Your system is broken but fixable in 30 minutes.
+
+RUN THIS NOW:
+
+  cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+  python setup_stable_diffusion.py
+
+Then (after setup completes):
+
+  run_full_pipeline.bat "haunted mansion mystery"
+
+Your video will be ready in less than an hour.
+
+Your orchestration loop will be fully restored. 🚀🎬
+
+---
+Status: SETUP READY
+Next Action: Run setup_stable_diffusion.py
+Time Estimate: 20-30 minutes total

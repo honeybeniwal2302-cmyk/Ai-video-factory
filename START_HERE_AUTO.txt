@@ -1,0 +1,177 @@
+🎬 AI VIDEO FACTORY - COMPLETE AUTOMATED SETUP
+EVERYTHING RUNS AUTOMATICALLY - ONE COMMAND
+=============================================
+
+YOUR ONE COMMAND:
+
+  python auto_generate.py "haunted mansion mystery"
+
+That's it. Copy and paste that line into your terminal. Everything else happens automatically.
+
+================================================================================
+WHAT THIS SCRIPT DOES (AUTOMATICALLY)
+================================================================================
+
+When you run that command, the script will:
+
+✅ PHASE 1: Service Detection (30 seconds)
+   • Checks if Ollama is running
+   • Checks if Stable Diffusion is running
+   • Waits for them to respond
+
+✅ PHASE 2: Auto-Start Services (If needed)
+   • Starts Ollama (if installed but not running)
+   • Starts Stable Diffusion WebUI (if installed but not running)
+   • Waits for both to fully load
+
+✅ PHASE 3: Install Dependencies (60 seconds)
+   • Installs all Python packages from requirements.txt
+   • Verifies installation success
+
+✅ PHASE 4: Final Verification (30 seconds)
+   • Confirms both services are operational
+   • Checks Ollama model is loaded
+
+✅ PHASE 5: Generate Video (3-6 minutes depending on topic)
+   • Generates script from topic
+   • Creates scenes with images
+   • Applies Ken Burns effects
+   • Syncs with narration
+   • Exports final MP4
+
+✅ Output Ready
+   • Video saved to: ./output/YYYYMMDD_HHMMSS_final.mp4
+   • Ready for YouTube/TikTok/Instagram
+
+================================================================================
+BEFORE YOUR FIRST RUN
+================================================================================
+
+Your script will auto-detect and auto-start services. However, if they're not 
+installed yet, the script will tell you exactly what to do.
+
+EXPECTED BEHAVIOR ON FIRST RUN:
+
+  python auto_generate.py "haunted mansion mystery"
+  
+  [Script checks Ollama...]
+  ❌ Ollama not installed
+  
+  [Instructions displayed]
+  To fix: Download Ollama from https://ollama.ai
+          Then re-run the command
+
+If you already have both installed:
+  • Just run the command - everything auto-starts and auto-completes
+  • Video will be ready in 5-10 minutes
+  • Check ./output/ folder for your video
+
+================================================================================
+SETUP (ONE-TIME - Only if services aren't installed)
+================================================================================
+
+IF OLLAMA IS NOT INSTALLED:
+  1. Download from: https://ollama.ai
+  2. Install and run
+  3. Re-run the command
+
+IF STABLE DIFFUSION IS NOT INSTALLED:
+  1. Open terminal
+  2. Clone: git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui
+  3. Navigate: cd stable-diffusion-webui
+  4. Re-run the command
+
+That's it. The script handles everything else.
+
+================================================================================
+YOUR FIRST VIDEO COMMAND
+================================================================================
+
+Ready? Copy and paste this into your terminal:
+
+  python auto_generate.py "haunted mansion mystery"
+
+Press Enter and wait. The script will:
+  • Handle all startup
+  • Check all services
+  • Install all dependencies
+  • Generate your video
+  • Save to ./output/
+
+Total time: 5-10 minutes (first run may be slightly longer)
+
+================================================================================
+MONITORING
+================================================================================
+
+The script logs everything to: setup_log.txt
+
+You can monitor progress by:
+  • Watching console output (real-time)
+  • Checking setup_log.txt for detailed logs
+  • Waiting for "✅ COMPLETE SUCCESS" message
+
+================================================================================
+AFTER YOUR FIRST VIDEO
+================================================================================
+
+To generate more videos, run:
+
+  python auto_generate.py "your new topic"
+
+The system will be warm and ready - video generates in 3-6 minutes.
+
+Examples:
+  python auto_generate.py "alien spaceship discovery"
+  python auto_generate.py "underwater bioluminescence"
+  python auto_generate.py "haunted castle mystery"
+  python auto_generate.py "dragon's lair treasure"
+
+================================================================================
+YOUR VIDEO OUTPUT
+================================================================================
+
+Location: ./output/YYYYMMDD_HHMMSS_TOPIC_final.mp4
+
+Example: ./output/20260601_142530_haunted_mansion_mystery_final.mp4
+
+You can:
+  • Play immediately (any media player)
+  • Upload to YouTube/TikTok/Instagram
+  • Edit further if needed
+  • Share as-is (ready for social media)
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+If something goes wrong:
+
+1. The script will tell you the exact error
+2. Most issues are service-related:
+   • Ollama not installed → Download it
+   • Stable Diffusion not running → Start it manually
+   • Out of memory → Close other apps, try again
+   • Network timeout → Services loading, wait and retry
+
+The script is designed to auto-fix what it can and tell you what it can't.
+
+Log file (setup_log.txt) contains full details of everything that happened.
+
+================================================================================
+READY?
+================================================================================
+
+Run this command now:
+
+  python auto_generate.py "haunted mansion mystery"
+
+Your first 2D motion-graphic video will be ready in 5-10 minutes.
+
+Good luck! 🎬
+
+---
+Status: Ready to run
+Next action: Execute the command above
+Video quality: 1280x720 @ 24fps, YouTube/TikTok ready
+Memory safe: Optimized for i7 + 16GB RAM

@@ -1,0 +1,492 @@
+================================================================================
+STABLE DIFFUSION WEBUI - SETUP & TROUBLESHOOTING GUIDE
+Complete automated and manual setup instructions
+================================================================================
+
+STATUS: Stable Diffusion WebUI NOT FOUND
+System: Windows 11, i7-1195G7, 16GB RAM
+Ollama: RUNNING (llama3.2 ready)
+Stable Diffusion: NOT INSTALLED
+
+================================================================================
+AUTOMATED SETUP (RECOMMENDED - 2 COMMANDS)
+================================================================================
+
+This is the fastest way to get everything running.
+
+STEP 1: Run the automated setup script
+
+  cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+  python setup_stable_diffusion.py
+
+What it does:
+  ✓ Checks if already installed
+  ✓ Verifies Git is installed
+  ✓ Clones the repository (~5-10 minutes, ~7GB download)
+  ✓ Launches webui-user.bat
+  ✓ Waits for port 7860 to respond (max 5 minutes)
+  ✓ Verifies API endpoints are responding
+  ✓ Shows completion status
+
+Expected output:
+  [OK] Installation directory exists
+  [OK] webui-user.bat found
+  [OK] WebUI process launched!
+  [OK] Port 7860 is responding!
+  [OK] All API endpoints verified!
+
+STEP 2: Once setup is complete, run your pipeline
+
+  python auto_generate.py "haunted mansion mystery"
+
+  OR
+
+  run_full_pipeline.bat "haunted mansion mystery"
+
+That's it! The WebUI will stay running in the background.
+
+================================================================================
+DIAGNOSTIC COMMANDS (PowerShell)
+================================================================================
+
+These commands help diagnose the issue if automated setup fails.
+
+FIND STABLE DIFFUSION INSTALLATION:
+
+  powershell -ExecutionPolicy Bypass -File diagnose_stable_diffusion.ps1 -Find
+
+  Shows all possible installation locations
+
+CHECK IF PORT 7860 IS RESPONDING:
+
+  powershell -ExecutionPolicy Bypass -File diagnose_stable_diffusion.ps1 -CheckPort
+
+  Verifies if API service is running
+  Result: [OK] or [WARN]
+
+LAUNCH FROM DIAGNOSTIC SCRIPT:
+
+  powershell -ExecutionPolicy Bypass -File diagnose_stable_diffusion.ps1 -Launch
+
+  Automatically launches webui-user.bat and waits for it to be ready
+
+FULL DIAGNOSTIC:
+
+  powershell -ExecutionPolicy Bypass -File diagnose_stable_diffusion.ps1
+
+  Shows installation status + manual instructions
+
+================================================================================
+MANUAL STEP-BY-STEP SETUP
+================================================================================
+
+If automated setup encounters issues, follow these steps manually.
+
+STEP 1: Verify Git Installation
+
+  Open PowerShell and run:
+
+    git --version
+
+  If NOT installed:
+    - Download from: https://git-scm.com/download/win
+    - Install with default settings
+    - Restart PowerShell
+
+STEP 2: Clone the Repository
+
+  Open PowerShell and run:
+
+    cd $env:USERPROFILE
+    git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui.git
+
+  Expected output:
+    Cloning into 'stable-diffusion-webui'...
+    remote: Enumerating objects: XXXX, done.
+    remote: Counting objects: 100% (XXX/XXX), done.
+    Receiving objects: 100% (XXXX/XXXX), ...
+    Resolving deltas: 100% (XXX/XXX), done.
+
+  Time: 5-10 minutes (depends on internet speed)
+  Download size: ~7GB
+
+STEP 3: Navigate to Installation Directory
+
+  Open PowerShell and run:
+
+    cd $env:USERPROFILE\stable-diffusion-webui
+    ls
+
+  Verify you see files like:
+    - webui-user.bat
+    - launch.py
+    - requirements.txt
+    - models/
+    - etc.
+
+STEP 4: Launch the WebUI
+
+  In the same PowerShell window, run:
+
+    .\webui-user.bat
+
+  Or simply double-click: webui-user.bat in File Explorer
+
+  Expected startup sequence:
+    1. Console window opens (may show loading messages)
+    2. Python processes start
+    3. Models begin loading
+    4. Web server starts listening
+    5. Browser may auto-open (optional)
+
+  Startup time: 1-3 minutes (models loading, GPU optimization)
+
+STEP 5: Verify Service is Running
+
+  Open a NEW PowerShell window (leave original one running) and run:
+
+    $web = Invoke-WebRequest -Uri "http://localhost:7860/api/sd-models" -TimeoutSec 5
+    $web.StatusCode
+
+  Expected: 200
+
+  If you get a connection error, the service is still starting. Wait 30 seconds and retry.
+
+STEP 6: Keep Running in Background
+
+  Leave the WebUI PowerShell window open (minimized is fine)
+  The service will keep running on port 7860
+
+STEP 7: Run Your Pipeline
+
+  Open ANOTHER PowerShell window and navigate to your project:
+
+    cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+    python auto_generate.py "your topic"
+
+    OR
+
+    run_full_pipeline.bat "your topic"
+
+================================================================================
+DIRECTORY STRUCTURE AFTER INSTALLATION
+================================================================================
+
+Your home directory will have:
+
+  C:\Users\kajal\
+  └── stable-diffusion-webui\          (The installation)
+      ├── webui-user.bat               (What you launch)
+      ├── launch.py                    (Core launcher)
+      ├── requirements.txt             (Python dependencies)
+      ├── models/
+      │   ├── Stable-diffusion/        (Downloaded models)
+      │   ├── VAE/
+      │   └── embeddings/
+      ├── outputs/                     (Generated images)
+      ├── scripts/
+      ├── extensions/
+      └── ... (other directories)
+
+Your AI Video Factory project directory:
+
+  C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory\
+  ├── setup_stable_diffusion.py        (Automated setup)
+  ├── diagnose_stable_diffusion.ps1    (Diagnostics)
+  ├── run_full_pipeline.bat            (Batch automation)
+  ├── auto_generate.py                 (Main generator)
+  ├── config.json
+  └── ... (other files)
+
+================================================================================
+PORT VERIFICATION
+================================================================================
+
+WHAT PORT 7860 IS:
+
+  - Stable Diffusion WebUI API port
+  - Used by auto_generate.py to send generation requests
+  - Must be responding before video generation can start
+
+CHECK PORT STATUS:
+
+  PowerShell command:
+    Test-NetConnection -ComputerName localhost -Port 7860 -WarningAction SilentlyContinue
+
+  Browser check:
+    Open: http://localhost:7860
+    You should see the Stable Diffusion Web UI
+
+  Python check:
+    python -c "import socket; s = socket.socket(); s.connect(('localhost', 7860)); print('OK')"
+
+PORT NOT RESPONDING:
+
+  Means: WebUI is not running or still loading
+  Solution: Wait longer (1-3 minutes for first startup)
+  Or: Check the WebUI PowerShell window for errors
+
+PORT RESPONDING:
+
+  Means: WebUI is ready
+  Result: Your pipeline can proceed
+
+================================================================================
+ORCHESTRATION LOOP - COMPLETE WORKFLOW
+================================================================================
+
+Here's how the entire system works together:
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ 1. PRE-FLIGHT: Verify Services                                      │
+│    ✓ Ollama running on port 11434 (script generation)               │
+│    ✓ Stable Diffusion running on port 7860 (image generation)       │
+└─────────────────────────────────────────────────────────────────────┘
+                                  ↓
+┌─────────────────────────────────────────────────────────────────────┐
+│ 2. SERVICE HEALTH CHECKS (wait_for_port.py)                         │
+│    ✓ Test socket connection to localhost:11434 (Ollama)             │
+│    ✓ Test socket connection to localhost:7860 (SD)                  │
+│    ✓ Confirm both ports responding                                  │
+└─────────────────────────────────────────────────────────────────────┘
+                                  ↓
+┌─────────────────────────────────────────────────────────────────────┐
+│ 3. SCRIPT GENERATION                                                │
+│    API call: POST to http://localhost:11434/api/generate            │
+│    Input: Topic (e.g., "haunted mansion")                           │
+│    Output: Multi-scene screenplay                                   │
+└─────────────────────────────────────────────────────────────────────┘
+                                  ↓
+┌─────────────────────────────────────────────────────────────────────┐
+│ 4. SCENE-BY-SCENE GENERATION (Sequential)                          │
+│    For each scene:                                                  │
+│    a) IMAGE GENERATION                                              │
+│       API call: POST to http://localhost:7860/api/txt2img           │
+│       Input: Visual description, quality parameters                 │
+│       Output: PNG image (1280x720)                                  │
+│                                                                      │
+│    b) NARRATION GENERATION                                          │
+│       API call: Edge-TTS (text-to-speech)                           │
+│       Input: Scene narration text                                   │
+│       Output: MP3 audio file                                        │
+│                                                                      │
+│    c) VIDEO ASSEMBLY                                                │
+│       Combine: Image + audio + Ken Burns effect                     │
+│       Output: MP4 video clip                                        │
+│                                                                      │
+│    d) MEMORY FLUSH                                                  │
+│       Clear: GPU cache, CPU memory                                  │
+│       Prevents: OOM crashes                                         │
+└─────────────────────────────────────────────────────────────────────┘
+                                  ↓
+┌─────────────────────────────────────────────────────────────────────┐
+│ 5. FINAL ASSEMBLY                                                   │
+│    Concatenate: All scene videos                                    │
+│    Encode: Final MP4 (H.264 + AAC)                                  │
+│    Output: ./output/YYYYMMDD_HHMMSS_final.mp4                       │
+└─────────────────────────────────────────────────────────────────────┘
+
+IF ANY SERVICE FAILS:
+  - Batch file (run_full_pipeline.bat) detects failure
+  - Attempts auto-restart
+  - Shows diagnostic error with instructions
+  - You can manually restart and retry
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+ISSUE: "Git not found"
+
+  Cause: Git not installed
+  Solution:
+    1. Download from: https://git-scm.com/download/win
+    2. Install with default settings
+    3. Restart terminal
+    4. Retry setup
+
+ISSUE: "Clone failed" or hangs during download
+
+  Cause: Network issue or large repository
+  Solution:
+    1. Check internet connection
+    2. Retry the clone command
+    3. If persistent, try manual download:
+       - Visit: https://github.com/AUTOMATIC1111/stable-diffusion-webui
+       - Click "Code" → "Download ZIP"
+       - Extract to: %USERPROFILE%\stable-diffusion-webui
+
+ISSUE: "webui-user.bat not found"
+
+  Cause: Clone failed or incomplete
+  Solution:
+    1. Verify directory exists: %USERPROFILE%\stable-diffusion-webui
+    2. Check if it's empty
+    3. If empty or wrong folder: Delete it, retry clone
+    4. If clone fails: Use manual ZIP download method
+
+ISSUE: "Port 7860 not responding" or "Timeout"
+
+  Cause: WebUI still loading (normal on first run)
+  Solution:
+    1. Wait 2-3 minutes (models loading)
+    2. Check the WebUI console window for errors
+    3. Look for messages like "Running on http://localhost:7860"
+    4. If error messages appear, fix and restart
+
+ISSUE: "API test failed" or "Connection refused"
+
+  Cause: WebUI not fully started
+  Solution:
+    1. Verify webui-user.bat process is running
+    2. Check: tasklist | findstr python
+    3. Wait longer for model loading
+    4. Check WebUI window for "Running on" message
+    5. If error: Stop and restart webui-user.bat
+
+ISSUE: "Out of memory" during generation
+
+  Cause: Your GPU running out of VRAM
+  Solution:
+    1. Close other applications
+    2. Edit config.json:
+       Change "steps": 25 → "steps": 15 (faster, less memory)
+    3. Restart services
+    4. Retry generation
+
+ISSUE: Services work but pipeline still fails
+
+  Cause: Dependencies or configuration issue
+  Solution:
+    1. Check setup_log.txt for detailed error
+    2. Verify both services running:
+       tasklist | findstr ollama
+       tasklist | findstr python
+    3. Test ports manually:
+       python -c "import socket; s = socket.socket(); s.connect(('localhost', 11434)); print('Ollama OK')"
+       python -c "import socket; s = socket.socket(); s.connect(('localhost', 7860)); print('SD OK')"
+    4. Restart all services and retry
+
+================================================================================
+NEXT STEPS - RESTORE ORCHESTRATION
+================================================================================
+
+Once Stable Diffusion is installed and running:
+
+STEP 1: Verify both services are running
+
+  Windows Task Manager → Processes
+  Look for:
+    ✓ ollama.exe (Ollama service)
+    ✓ python.exe (Stable Diffusion WebUI)
+
+  Or PowerShell:
+    tasklist | findstr ollama
+    tasklist | findstr python
+
+STEP 2: Test port connectivity
+
+  python test_services.py
+
+  (If file exists; otherwise use manual checks below)
+
+  Or manually:
+    curl http://localhost:11434/api/tags
+    curl http://localhost:7860/api/sd-models
+
+STEP 3: Run your video generation
+
+  From project directory:
+    python auto_generate.py "haunted mansion mystery"
+
+  Or:
+    run_full_pipeline.bat "haunted mansion mystery"
+
+STEP 4: Monitor progress
+
+  Main window shows real-time progress
+  setup_log.txt captures all details
+  First video: 5-10 minutes
+  Subsequent: 3-6 minutes
+
+================================================================================
+QUICK COMMANDS SUMMARY
+================================================================================
+
+AUTOMATED SETUP (Recommended):
+
+  cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+  python setup_stable_diffusion.py
+
+DIAGNOSTIC CHECKS:
+
+  powershell -ExecutionPolicy Bypass -File diagnose_stable_diffusion.ps1 -Find
+  powershell -ExecutionPolicy Bypass -File diagnose_stable_diffusion.ps1 -CheckPort
+  powershell -ExecutionPolicy Bypass -File diagnose_stable_diffusion.ps1 -Launch
+
+MANUAL SETUP (If automated fails):
+
+  cd $env:USERPROFILE
+  git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui.git
+  cd stable-diffusion-webui
+  .\webui-user.bat
+
+VERIFY SERVICE RUNNING:
+
+  powershell -Command "Invoke-WebRequest -Uri 'http://localhost:7860' -TimeoutSec 5"
+
+GENERATE VIDEO:
+
+  python auto_generate.py "your topic"
+  run_full_pipeline.bat "your topic"
+
+================================================================================
+YOUR IMMEDIATE ACTION PLAN
+================================================================================
+
+1. RUN SETUP SCRIPT (2-3 minutes)
+   
+   cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+   python setup_stable_diffusion.py
+
+2. WAIT FOR INSTALLATION (5-15 minutes depending on internet)
+   - Script downloads repository (~7GB)
+   - Launches webui-user.bat
+   - Waits for port 7860 to respond
+   - Shows success/failure
+
+3. KEEP SERVICES RUNNING
+   - Ollama: tasklist shows ollama.exe
+   - Stable Diffusion: webui-user.bat window (can be minimized)
+
+4. GENERATE YOUR VIDEO (5-10 minutes first time)
+   
+   run_full_pipeline.bat "haunted mansion mystery"
+
+5. MONITOR & VERIFY
+   - Watch console output for progress
+   - Check ./output/ for final video
+   - Video ready to upload
+
+================================================================================
+YOUR SYSTEM IS READY ONCE:
+================================================================================
+
+✓ setup_stable_diffusion.py completes successfully
+✓ Port 7860 responds to requests
+✓ Ollama still running on port 11434
+✓ Both services listed in Task Manager
+✓ First video generated successfully
+
+From that point:
+  - Your orchestration loop is fully restored
+  - Video generation is fully automated
+  - Services stay warm in background
+  - Subsequent videos are 50% faster
+
+Let's go! 🎬
+
+---
+Status: READY FOR SETUP
+Next Action: Run setup_stable_diffusion.py
+Estimated Time: 20-30 minutes total (5-15 min install + 1-3 min startup + 5-10 min first video)

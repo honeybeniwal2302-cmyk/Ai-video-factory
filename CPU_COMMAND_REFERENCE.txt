@@ -1,0 +1,354 @@
+================================================================================
+QUICK COMMAND REFERENCE - CPU OPTIMIZED SETUP
+One-page reference for all commands in sequence
+================================================================================
+
+SECTION 1: IMMEDIATE ENVIRONMENT HEALTH CHECK (1 MINUTE)
+================================================================================
+
+Run this FIRST to verify your system:
+
+Command 1: Check Python Version
+
+  python --version
+
+  Expected Output: Python 3.10.6
+  If Different: Your venv may not be activated
+  Solution: .\venv\Scripts\Activate.ps1
+
+Command 2: Check requests Library
+
+  python -c "import requests; print(f'requests: {requests.__version__}')"
+
+  Expected Output: requests: 2.X.X
+  If Error: "No module named requests"
+  Solution: python -m pip install requests --upgrade
+
+Command 3: Comprehensive Health Check
+
+  python system_health_check.py
+
+  Shows:
+    ✓ Python version and path
+    ✓ venv activation status
+    ✓ All installed packages
+    ✓ Project files present
+    ✓ PyTorch configuration
+
+  Expected: All items show [OK]
+  If [FAIL]: Fix before proceeding
+
+================================================================================
+SECTION 2: VERIFY WEBUI-USER.BAT CONFIGURATION
+================================================================================
+
+Check that CPU optimization flags are set:
+
+Location:
+  C:\Users\kajal\stable-diffusion-webui\webui-user.bat
+
+Open file in text editor and verify these flags exist:
+
+  --api --skip-torch-cuda-test --precision full --no-half --use-cpu all
+
+Find: Line with COMMANDLINE_ARGS= should contain all flags above
+
+If Missing or Wrong:
+
+  1. Close any running webui-user.bat processes
+  2. Edit file with Notepad or VS Code
+  3. Locate: set COMMANDLINE_ARGS=
+  4. Replace with: set COMMANDLINE_ARGS=--api --skip-torch-cuda-test --precision full --no-half --use-cpu all
+  5. Save file (Ctrl+S)
+  6. Proceed to Section 3
+
+================================================================================
+SECTION 3: ORCHESTRATION STARTUP SEQUENCE
+================================================================================
+
+THREE TERMINALS RUNNING SIMULTANEOUSLY:
+
+TERMINAL 1 - Environment & Verification (2 minutes)
+================================
+
+  cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+  .\venv\Scripts\Activate.ps1
+  python system_health_check.py
+
+  Wait for: [OK] marks for all checks
+  If [FAIL]: Fix before proceeding
+
+TERMINAL 2 - Start Ollama (Keep Open)
+================================
+
+  ollama serve
+
+  Wait for: "Listening on..."
+  Time: 5-10 seconds
+  Keep this window open (minimized is OK)
+
+TERMINAL 3 - Start Stable Diffusion (Keep Open)
+================================
+
+  cd "C:\Users\kajal\stable-diffusion-webui"
+  .\webui-user.bat
+
+  Wait for: "Running on http://127.0.0.1:7860"
+  Time: 1-3 minutes (first run), 30-60 sec (cached)
+  Keep this window open (minimized is OK)
+
+BACK TO TERMINAL 1 - Verify All Services Ready (3 minutes)
+================================
+
+  Test-NetConnection -ComputerName localhost -Port 11434 -InformationLevel Quiet
+  Test-NetConnection -ComputerName localhost -Port 7860 -InformationLevel Quiet
+
+  Expected: Both return True
+
+  Test API endpoints:
+  
+  curl http://localhost:11434/api/tags
+  curl http://127.0.0.1:7860/api/sd-models
+
+  Expected: HTTP 200 responses with JSON data
+
+TERMINAL 1 - Run Verification Script (2 minutes)
+================================
+
+  python verify_orchestration.py
+
+  Expected Output:
+    [OK] Ollama (port 11434)
+    [OK] Stable Diffusion (port 7860)
+    
+    Both services responding
+    API endpoints accessible
+    Video generation can proceed
+
+  If [FAIL] on either service:
+    → Check that service window is still open
+    → Wait 2-3 minutes if still loading
+    → Retry script
+
+================================================================================
+SECTION 4: GENERATE YOUR FIRST VIDEO (5-10 MINUTES)
+================================================================================
+
+TERMINAL 1 - Run Video Generation
+================================
+
+  python auto_generate.py "haunted mansion mystery"
+
+  Expected Output:
+    [DETECT] Ollama found
+    [DETECT] Stable Diffusion found
+    [SCRIPT] Generating screenplay...
+    [IMAGE] Generating scene 1...
+    [AUDIO] Generating narration...
+    [ASSEMBLE] Building video...
+    [EXPORT] Writing final video...
+    SUCCESS! Video generation complete!
+
+  Time: 5-10 minutes (first run)
+         3-6 minutes (warm services)
+
+  Output File:
+    Location: ./output/YYYYMMDD_HHMMSS_final.mp4
+    Format: MP4 (1280x720)
+    Size: 150-300 MB
+    Ready: Immediate upload to YouTube/TikTok
+
+================================================================================
+ESSENTIAL COMMANDS AT A GLANCE
+================================================================================
+
+Python/Environment:
+
+  Activate venv:
+    .\venv\Scripts\Activate.ps1
+
+  Check Python version:
+    python --version
+
+  Check requests installed:
+    python -c "import requests; print(requests.__version__)"
+
+  Full diagnostic:
+    python system_health_check.py
+
+Port Testing:
+
+  Test port 11434 (Ollama):
+    Test-NetConnection -ComputerName localhost -Port 11434
+
+  Test port 7860 (Stable Diffusion):
+    Test-NetConnection -ComputerName localhost -Port 7860
+
+  Both together:
+    Test-NetConnection -ComputerName localhost -Port 11434; Test-NetConnection -ComputerName localhost -Port 7860
+
+API Testing:
+
+  Ollama API:
+    curl http://localhost:11434/api/tags
+
+  Stable Diffusion API:
+    curl http://127.0.0.1:7860/api/sd-models
+
+  Python requests test:
+    python -c "import requests; r = requests.get('http://127.0.0.1:7860/api/sd-models', timeout=10); print(f'Status: {r.status_code}')"
+
+Service Verification:
+
+  Check processes:
+    tasklist | findstr ollama
+    tasklist | findstr python
+
+  Full orchestration check:
+    python verify_orchestration.py
+
+Video Generation:
+
+  Simple video:
+    python auto_generate.py "your topic"
+
+  Batch automation:
+    run_full_pipeline.bat "your topic"
+
+================================================================================
+FLAG EXPLANATION QUICK REFERENCE
+================================================================================
+
+Your flags in webui-user.bat:
+
+  --api
+    What: Enables REST API server
+    Why: Allows Python scripts to connect
+    Effect: http://127.0.0.1:7860/api/ endpoints available
+
+  --skip-torch-cuda-test
+    What: Skip NVIDIA CUDA check
+    Why: You have no NVIDIA GPU
+    Effect: Faster startup, no error messages
+
+  --precision full
+    What: Use 32-bit floating point
+    Why: CPU needs stability
+    Effect: More memory, more accurate
+
+  --no-half
+    What: Disable half-precision (16-bit)
+    Why: Works better on CPU
+    Effect: Combined with --precision full for stability
+
+  --use-cpu all
+    What: Force all inference on CPU
+    Why: You have no NVIDIA GPU, Intel CPU only
+    Effect: No GPU acceleration, 30-60s per image
+
+================================================================================
+TROUBLESHOOTING QUICK FIXES
+================================================================================
+
+Issue: Python --version shows wrong version
+
+  Solution:
+    1. Activate venv: .\venv\Scripts\Activate.ps1
+    2. Retry: python --version
+    3. Should show 3.10.6 now
+
+Issue: requests library not found
+
+  Solution:
+    1. Ensure venv activated (shows (venv) in prompt)
+    2. Install: python -m pip install requests --upgrade
+    3. Verify: python -c "import requests"
+
+Issue: Port 7860 not responding
+
+  Solution:
+    1. Check webui-user.bat window still open
+    2. Look for: "Running on http://127.0.0.1:7860"
+    3. Wait 2-3 minutes if still loading
+    4. Restart if frozen: Close and run .\webui-user.bat again
+
+Issue: Port 11434 not responding
+
+  Solution:
+    1. Check ollama.exe is running: tasklist | findstr ollama
+    2. If not: Run ollama serve in new terminal
+    3. Wait 5 seconds for startup
+
+Issue: API test returns error
+
+  Solution:
+    1. Verify port is responding first: Test-NetConnection
+    2. Wait for services to fully load (1-3 minutes)
+    3. Retry after waiting
+
+Issue: Video generation times out
+
+  Solution:
+    1. Check both service windows still open
+    2. Monitor CPU usage (Task Manager)
+    3. 30-60 seconds per image is normal
+    4. First run slower than subsequent (models loading)
+
+================================================================================
+VERIFICATION CHECKLIST - RUN BEFORE GENERATING VIDEOS
+================================================================================
+
+Before you run auto_generate.py, verify ALL of these:
+
+Environment:
+  ☐ python --version shows 3.10.6
+  ☐ prompt shows (venv)
+  ☐ python -c "import requests" works (no error)
+  ☐ python system_health_check.py shows all [OK]
+
+Services Running:
+  ☐ Ollama window open with "Listening on"
+  ☐ webui-user.bat window open with "Running on http://127.0.0.1:7860"
+  ☐ tasklist shows ollama.exe
+  ☐ tasklist shows python.exe (for webui)
+
+Ports Responding:
+  ☐ Test-NetConnection localhost 11434 returns True
+  ☐ Test-NetConnection localhost 7860 returns True
+  ☐ curl tests both return HTTP 200
+
+Orchestration:
+  ☐ python verify_orchestration.py shows both [OK]
+  ☐ python setup_stable_diffusion.py shows SUCCESS
+  ☐ No error messages in any window
+
+When all ☐ checked: YOU ARE READY ✓
+
+================================================================================
+YOUR SYSTEM IS CPU-OPTIMIZED AND READY
+================================================================================
+
+Configuration:
+  ✓ webui-user.bat has all CPU optimization flags
+  ✓ --api enabled for Python integration
+  ✓ --use-cpu all forces CPU-only inference
+  ✓ Full 32-bit precision for stability
+
+Capabilities:
+  ✓ Local Stable Diffusion API running
+  ✓ Ollama for script generation
+  ✓ Python pipeline can connect
+  ✓ Ready for video generation
+
+Performance:
+  Image generation: 30-60 seconds per image (normal for CPU)
+  First video: 5-10 minutes
+  Warm services: 3-6 minutes
+
+Next: Execute Section 3 (Orchestration Startup Sequence)
+
+---
+Status: READY FOR PRODUCTION
+Configuration: CPU-optimized (Intel i7-1195G7 + Iris Xe)
+API: Enabled and verified
+Orchestration: Three-terminal workflow

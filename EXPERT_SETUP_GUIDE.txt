@@ -1,0 +1,558 @@
+================================================================================
+EXPERT GUIDE: ENVIRONMENT SETUP & ORCHESTRATION RESTORATION
+Visual Studio Code - Complete Sequential Instructions
+================================================================================
+
+SYSTEM STATUS:
+  Python: 3.10.6 (fresh install)
+  venv: Cleared and ready
+  Dependencies: MISSING (requests, torch, torchvision)
+  Stable Diffusion: NOT RUNNING (port 7860 not responding)
+  Ollama: RUNNING (port 11434 responding)
+  Pipeline: BROKEN (cannot connect to port 7860)
+
+OBJECTIVE:
+  1. Set up Python environment with all dependencies
+  2. Verify PyTorch linked to CUDA 12.1
+  3. Launch Stable Diffusion WebUI
+  4. Verify orchestration can detect both services
+  5. Resume video generation pipeline
+
+TIME ESTIMATE: 30-45 minutes
+COMPLEXITY: Intermediate (follow sequential steps)
+
+================================================================================
+SECTION 1: ENVIRONMENT DIAGNOSTIC (5 MINUTES)
+================================================================================
+
+PURPOSE: Check current Python environment status
+
+STEP 1A: Open VS Code Terminal
+
+  In Visual Studio Code:
+    View → Terminal (or Ctrl + `)
+  
+  Or open PowerShell directly:
+    Start Menu → PowerShell
+
+STEP 1B: Navigate to Project Directory
+
+  cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+
+STEP 1C: Run Diagnostic Script
+
+  python check_environment.py
+
+EXPECTED OUTPUT:
+  [OK] Python version
+  [WARN] Missing packages (requests, torch, etc)
+  [OK] Project directory found
+  
+Next: Proceed to Section 2
+
+================================================================================
+SECTION 2: VIRTUAL ENVIRONMENT SETUP (5 MINUTES)
+================================================================================
+
+PURPOSE: Create and activate isolated Python environment
+
+STEP 2A: Create Virtual Environment
+
+  python -m venv venv
+
+  This creates:
+    venv/
+    ├── Scripts/
+    │   ├── Activate.ps1 (PowerShell)
+    │   ├── activate.bat (Command Prompt)
+    │   └── python.exe
+    └── Lib/
+        └── site-packages/ (packages installed here)
+
+STEP 2B: Activate Virtual Environment
+
+  PowerShell:
+    .\venv\Scripts\Activate.ps1
+
+  Command Prompt:
+    .\venv\Scripts\activate.bat
+
+  SUCCESS INDICATOR:
+    (venv) prefix appears in your prompt
+    Example: (venv) C:\Users\kajal\...\ai-video-factory>
+
+IMPORTANT:
+  ✓ Keep venv activated for ALL following commands
+  ✓ If you close terminal, reactivate: .\venv\Scripts\Activate.ps1
+  ✓ Never run pip without venv activated
+
+================================================================================
+SECTION 3: UPGRADE PIP & TOOLS (3 MINUTES)
+================================================================================
+
+PURPOSE: Ensure pip, setuptools, wheel are current versions
+
+COMMAND:
+
+  python -m pip install --upgrade pip setuptools wheel
+
+EXPECTED OUTPUT:
+  Successfully installed pip-X.X.X setuptools-X.X.X wheel-X.X.X
+
+This step:
+  ✓ Upgrades pip (Python package manager)
+  ✓ Upgrades setuptools (build tool)
+  ✓ Upgrades wheel (package format)
+  ✓ Ensures compatibility with latest packages
+
+================================================================================
+SECTION 4: INSTALL PYTORCH WITH CUDA 12.1 (10-15 MINUTES)
+================================================================================
+
+PURPOSE: Install deep learning framework linked to CUDA 12.1 index
+
+CRITICAL COMMAND (DO NOT MODIFY):
+
+  python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+EXPLANATION:
+  - torch: Core PyTorch library
+  - torchvision: Vision utilities (needed for image processing)
+  - torchaudio: Audio utilities
+  - --index-url https://download.pytorch.org/whl/cu121: Force CUDA 12.1 index
+    (This is ESSENTIAL - do NOT skip or modify this URL)
+
+EXPECTED OUTPUT:
+  Collecting torch...
+  Collecting torchvision...
+  Collecting torchaudio...
+  Successfully installed torch-X.X.X torchvision-X.X.X torchaudio-X.X.X
+
+FILE SIZE: ~2-3GB (large download)
+TIME: 5-15 minutes (depends on internet)
+
+VERIFICATION (Optional - shows CUDA info):
+
+  python -c "import torch; print(f'PyTorch: {torch.__version__}'); print(f'CUDA: {torch.version.cuda}'); print(f'Available: {torch.cuda.is_available()}')"
+
+EXPECTED:
+  PyTorch: 2.X.X
+  CUDA: 12.1
+  Available: True (if GPU) or False (CPU-only, still OK)
+
+================================================================================
+SECTION 5: INSTALL REQUESTS LIBRARY (2 MINUTES)
+================================================================================
+
+PURPOSE: Install HTTP requests library for API communication
+
+COMMAND:
+
+  python -m pip install requests --upgrade
+
+VERIFICATION:
+
+  python -c "import requests; print(f'requests: {requests.__version__}')"
+
+EXPECTED:
+  requests: 2.X.X
+
+PURPOSE IN PIPELINE:
+  ✓ Communicates with Ollama API (port 11434)
+  ✓ Communicates with Stable Diffusion API (port 7860)
+  ✓ Critical for orchestration to detect services
+
+================================================================================
+SECTION 6: INSTALL CORE DEPENDENCIES (3 MINUTES)
+================================================================================
+
+PURPOSE: Install all remaining required packages
+
+COMMAND:
+
+  python -m pip install numpy pillow edge-tts moviepy psutil --upgrade
+
+PACKAGES:
+  - numpy: Numerical computing (used by PyTorch, PIL)
+  - pillow: Image processing (PIL - for image manipulation)
+  - edge-tts: Text-to-speech (generates narration)
+  - moviepy: Video editing (creates videos with effects)
+  - psutil: System utilities (memory monitoring)
+
+VERIFICATION:
+
+  python -c "import numpy, PIL, edge_tts, moviepy, psutil; print('All packages OK')"
+
+EXPECTED:
+  All packages OK
+
+================================================================================
+SECTION 7: INSTALL FROM REQUIREMENTS.TXT (2 MINUTES)
+================================================================================
+
+PURPOSE: Install project-specific dependencies
+
+COMMAND:
+
+  python -m pip install -r requirements.txt --upgrade
+
+This ensures all dependencies in requirements.txt are installed and current
+
+================================================================================
+SECTION 8: VERIFY COMPLETE ENVIRONMENT (2 MINUTES)
+================================================================================
+
+PURPOSE: Comprehensive verification of all installed packages
+
+COMMAND:
+
+  python check_environment.py
+
+EXPECTED OUTPUT:
+  [OK] Python 3.10.6
+  [OK] Virtual environment active
+  [OK] requests installed
+  [OK] torch installed
+  [OK] torchvision installed
+  [OK] PyTorch CUDA available (if GPU present)
+  [OK] All packages verified
+  
+  SUMMARY: All required packages installed
+
+SUCCESS CRITERIA:
+  ✓ No [FAIL] messages
+  ✓ All packages show [OK]
+  ✓ venv active
+  ✓ Ready to proceed to next section
+
+================================================================================
+SECTION 9: LOCATE STABLE DIFFUSION INSTALLATION (2 MINUTES)
+================================================================================
+
+PURPOSE: Find webui-user.bat for Stable Diffusion launch
+
+COMMAND (PowerShell):
+
+  Get-ChildItem -Path $env:USERPROFILE -Recurse -Filter "webui-user.bat" -ErrorAction SilentlyContinue | Select-Object -First 1
+
+EXPECTED OUTPUT:
+  C:\Users\kajal\stable-diffusion-webui\webui-user.bat
+
+If NO output:
+  → Installation not found
+  → Run: python setup_stable_diffusion.py (will clone and install)
+  → Then return to this step
+
+TAKE NOTE OF:
+  The directory path (e.g., C:\Users\kajal\stable-diffusion-webui)
+  This is needed for next step
+
+================================================================================
+SECTION 10: LAUNCH STABLE DIFFUSION WEBUI (1-3 MINUTES)
+================================================================================
+
+PURPOSE: Start Stable Diffusion service on port 7860
+
+OPEN NEW TERMINAL (keep previous one open for reference)
+
+STEP 1: Navigate to SD Directory
+
+  cd "$env:USERPROFILE\stable-diffusion-webui"
+
+  Or use path from previous step:
+  cd "C:\Users\kajal\stable-diffusion-webui"
+
+STEP 2: Launch WebUI
+
+  .\webui-user.bat
+
+  This starts the Stable Diffusion WebUI service
+
+EXPECTED STARTUP SEQUENCE:
+
+  1. Console window opens
+  2. Python processes initialize
+  3. Models begin loading:
+     "Loading model from"...
+     "Computing latents"...
+     "Processing images"...
+  4. API server starts
+  5. Message appears:
+     "Running on http://127.0.0.1:7860"
+
+STARTUP TIME:
+  First run: 1-3 minutes (models downloading/loading)
+  Subsequent: 30-60 seconds (models cached)
+
+CRITICAL:
+  ✗ DO NOT CLOSE THIS WINDOW
+  ✓ Minimizing is OK
+  ✓ Keep it running in background
+  ✓ Service dies if window closes
+
+WAIT FOR MESSAGE:
+  "Running on http://127.0.0.1:7860"
+  
+  This indicates service is ready
+
+================================================================================
+SECTION 11: VERIFY SERVICE PORTS (3 MINUTES)
+================================================================================
+
+PURPOSE: Confirm both services are responding
+
+OPEN THIRD TERMINAL (keep previous two open)
+
+STEP 1: Navigate to Project
+
+  cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+
+STEP 2: Activate venv (if not already)
+
+  .\venv\Scripts\Activate.ps1
+
+STEP 3: Check Stable Diffusion Port 7860
+
+  Test-NetConnection -ComputerName localhost -Port 7860 -InformationLevel Quiet
+
+  EXPECTED:
+    True
+
+  MEANING:
+    Port 7860 is open and responding
+    Stable Diffusion API is accessible
+
+  If False:
+    → webui-user.bat still loading
+    → Wait 1-2 minutes
+    → Retry command
+
+STEP 4: Check Ollama Port 11434
+
+  Test-NetConnection -ComputerName localhost -Port 11434 -InformationLevel Quiet
+
+  EXPECTED:
+    True
+
+  MEANING:
+    Ollama is still running from before
+    Script generation service is available
+
+  If False:
+    → Start Ollama in another terminal: ollama serve
+    → Retry
+
+STEP 5: Test API Endpoints
+
+  python -c "import requests; r = requests.get('http://localhost:7860/api/sd-models', timeout=10); print(f'SD Status: {r.status_code}')"
+
+  EXPECTED:
+    SD Status: 200
+
+  python -c "import requests; r = requests.get('http://localhost:11434/api/tags', timeout=10); print(f'Ollama Status: {r.status_code}')"
+
+  EXPECTED:
+    Ollama Status: 200
+
+SUCCESS CRITERIA:
+  ✓ Port 7860: True
+  ✓ Port 11434: True
+  ✓ API Status codes: 200
+
+================================================================================
+SECTION 12: VERIFY COMPLETE ORCHESTRATION (5 MINUTES)
+================================================================================
+
+PURPOSE: Comprehensive check that orchestration can detect and connect to both services
+
+COMMAND:
+
+  python verify_orchestration.py
+
+EXPECTED OUTPUT:
+
+  ================================================================================
+    ORCHESTRATION VERIFICATION
+  ================================================================================
+
+  [INFO] Checking services...
+
+  ================================================================================
+    VERIFYING OLLAMA (Port 11434)
+  ================================================================================
+
+  [OK] Port 11434 is open
+  [OK] /api/tags endpoint responding
+  [OK] Models available: X loaded
+
+  ================================================================================
+    VERIFYING STABLE DIFFUSION (Port 7860)
+  ================================================================================
+
+  [OK] Port 7860 is open
+  [OK] /api/sd-models endpoint responding
+  [INFO] Models available: X loaded
+
+  ================================================================================
+    VERIFICATION SUMMARY
+  ================================================================================
+
+  [OK] Ollama (port 11434)
+  [OK] Stable Diffusion (port 7860)
+
+  [OK] Both services responding
+  [OK] API endpoints accessible
+  [OK] Video generation can proceed
+
+  Next step:
+    python auto_generate.py "your topic"
+
+SUCCESS:
+  ✓ All sections show [OK]
+  ✓ No [FAIL] or [WARN] messages
+  ✓ Both services confirmed responding
+  ✓ Ready for video generation
+
+FAILURE:
+  If any service shows [FAIL]:
+    → Check that webui-user.bat window is still open
+    → Check that Ollama is still running
+    → Wait 1-2 minutes for full loading
+    → Retry: python verify_orchestration.py
+
+================================================================================
+SECTION 13: RESUME STABLE DIFFUSION SETUP (2 MINUTES)
+================================================================================
+
+PURPOSE: Final orchestration initialization check
+
+COMMAND:
+
+  python setup_stable_diffusion.py
+
+This script:
+  ✓ Verifies port 7860 is responding
+  ✓ Tests API endpoints
+  ✓ Confirms service ready
+  ✓ Shows completion status
+
+EXPECTED OUTPUT:
+
+  [OK] Installation: Complete
+  [OK] Location: C:\Users\kajal\stable-diffusion-webui
+  [OK] Service: Running on http://127.0.0.1:7860
+  [OK] API: Responding on port 7860
+
+SUCCESS:
+  All [OK] messages
+
+FAILURE:
+  If timeouts or failures:
+    → webui-user.bat still loading
+    → Wait 1-2 more minutes
+    → Retry command
+
+================================================================================
+SECTION 14: GENERATE YOUR FIRST VIDEO (5-10 MINUTES)
+================================================================================
+
+PURPOSE: Test complete pipeline with real video generation
+
+COMMAND:
+
+  python auto_generate.py "haunted mansion mystery"
+
+EXPECTED WORKFLOW:
+
+  Phase 1: SERVICE DETECTION (30 seconds)
+    [DETECT] Checking Ollama...
+    [DETECT] Ollama found at http://localhost:11434
+    [DETECT] Checking Stable Diffusion...
+    [DETECT] Stable Diffusion found at http://localhost:7860
+
+  Phase 2: SCRIPT GENERATION (1-2 minutes)
+    [SCRIPT] Generating screenplay...
+    [OK] Script generated with 3 scenes
+
+  Phase 3: SCENE GENERATION (2-5 minutes per scene)
+    For each scene:
+      [IMAGE] Generating image...
+      [AUDIO] Generating narration...
+      [ASSEMBLE] Building video with Ken Burns effect...
+
+  Phase 4: FINAL ASSEMBLY (1-2 minutes)
+    [CONCAT] Merging scenes...
+    [EXPORT] Writing final MP4...
+
+  Phase 5: COMPLETION
+    [OK] Video generation completed successfully!
+    [OK] Output: ./output/YYYYMMDD_HHMMSS_final.mp4
+
+TOTAL TIME: 5-10 minutes (first run)
+
+SUCCESS:
+  ✓ File appears in ./output/ directory
+  ✓ File format: MP4
+  ✓ File size: 150-300 MB
+  ✓ Ready for upload
+
+================================================================================
+SUMMARY: YOUR COMPLETE ORCHESTRATION
+================================================================================
+
+After completing all 14 sections, your system has:
+
+ENVIRONMENT:
+  ✓ Python 3.10.6 in activated venv
+  ✓ PyTorch installed from cu121 index
+  ✓ requests library verified
+  ✓ All dependencies installed
+
+SERVICES:
+  ✓ Ollama running on port 11434 (script generation)
+  ✓ Stable Diffusion running on port 7860 (image generation)
+  ✓ Both ports responsive and verified
+  ✓ Both APIs responding
+
+ORCHESTRATION:
+  ✓ Service detection working
+  ✓ Health checks passing
+  ✓ API communication verified
+  ✓ No timeout errors
+
+PIPELINE:
+  ✓ Full video generation working
+  ✓ First video successfully created
+  ✓ Output ready for upload
+
+Your complete AI Video Factory orchestration is FULLY RESTORED! 🎬
+
+================================================================================
+KEEPING SERVICES WARM FOR BATCH GENERATION
+================================================================================
+
+After first video, services stay warm:
+
+TERMINAL 1: CLOSE (no longer needed)
+TERMINAL 2: KEEP OPEN (webui-user.bat - Stable Diffusion)
+  Can be minimized
+  Stays running
+
+To generate more videos (3-6 minutes each):
+
+  python auto_generate.py "topic 2"
+  python auto_generate.py "topic 3"
+  python auto_generate.py "topic 4"
+
+Or use batch automation:
+
+  run_full_pipeline.bat "topic"
+
+Services stay cached and ready - videos generate 50% faster!
+
+---
+Status: COMPLETE EXPERT GUIDE
+Generated: 2025-06-01
+Next Action: Execute Section 1
+Estimated Completion: 45 minutes
+Result: Fully Restored Orchestration

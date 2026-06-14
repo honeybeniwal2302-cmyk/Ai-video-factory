@@ -1,0 +1,480 @@
+================================================================================
+COMPLETE ORCHESTRATION GUIDE - VISUAL STUDIO CODE
+Step-by-step commands to fix your AI Video Factory pipeline
+================================================================================
+
+SITUATION:
+  ✓ Python 3.10.6 installed
+  ✓ venv cleared and ready
+  ✗ Dependencies missing (requests, torch, etc)
+  ✗ Stable Diffusion not running on port 7860
+  ✗ Pipeline failing to connect
+
+GOAL:
+  1. Set up Python environment with all dependencies
+  2. Launch Stable Diffusion WebUI
+  3. Verify orchestration can connect
+  4. Resume video generation
+
+TIME ESTIMATE: 30-45 minutes total
+
+================================================================================
+SECTION 1: ENVIRONMENT SETUP (10-15 MINUTES)
+================================================================================
+
+STEP 1A: Open Terminal in VS Code
+
+  In VS Code:
+    View → Terminal (or Ctrl + `)
+  
+  Or open PowerShell directly:
+    Start Menu → PowerShell
+
+STEP 1B: Navigate to Your Project Directory
+
+  Copy and paste this command:
+
+    cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+
+  Verify output shows your project path
+
+STEP 1C: Verify Python Installation
+
+  Copy and paste:
+
+    python --version
+
+  Expected output:
+    Python 3.10.6
+
+  If it says "not found":
+    - Python not in PATH
+    - Download and reinstall from python.org
+    - Make sure to check "Add Python to PATH"
+
+STEP 1D: Create Fresh Virtual Environment (If needed)
+
+  Copy and paste:
+
+    python -m venv venv
+
+  This creates a fresh venv folder
+
+STEP 1E: Activate Virtual Environment
+
+  PowerShell:
+    .\venv\Scripts\Activate.ps1
+
+  Command Prompt:
+    .\venv\Scripts\activate.bat
+
+  Success indicator:
+    (venv) prompt appears before your path
+
+STEP 1F: Upgrade pip, setuptools, wheel
+
+  Copy and paste:
+
+    python -m pip install --upgrade pip setuptools wheel
+
+  Wait for completion (1-2 minutes)
+
+STEP 1G: Install PyTorch with CUDA 12.1
+
+  THIS IS CRITICAL - Copy and paste EXACTLY:
+
+    python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+  What this does:
+    ✓ Installs torch from cu121 index (CUDA 12.1)
+    ✓ Installs torchvision linked to cu121
+    ✓ Installs torchaudio
+    ✓ Ensures GPU acceleration (if available)
+
+  Wait for completion (5-10 minutes, large download)
+
+  Expected output at end:
+    Successfully installed torch-X.X.X torchvision-X.X.X torchaudio-X.X.X
+
+STEP 1H: Install requests Library
+
+  Copy and paste:
+
+    python -m pip install requests --upgrade
+
+  Expected output:
+    Successfully installed requests-X.X.X
+
+STEP 1I: Install All Other Dependencies
+
+  Copy and paste:
+
+    python -m pip install numpy pillow edge-tts moviepy psutil --upgrade
+
+  Wait for completion (2-3 minutes)
+
+STEP 1J: Install from requirements.txt
+
+  Copy and paste:
+
+    python -m pip install -r requirements.txt --upgrade
+
+  This installs all project-specific dependencies
+
+STEP 1K: Verify Environment
+
+  Copy and paste:
+
+    python check_environment.py
+
+  This runs the diagnostic script
+
+  Success indicators:
+    [OK] Python version
+    [OK] requests installed
+    [OK] torch installed
+    [OK] All required packages found
+
+================================================================================
+SECTION 2: LOCATE & LAUNCH STABLE DIFFUSION (5 MINUTES)
+================================================================================
+
+STEP 2A: Find Stable Diffusion Installation
+
+  Copy and paste to search:
+
+    Get-ChildItem -Path $env:USERPROFILE -Recurse -Filter "webui-user.bat" -ErrorAction SilentlyContinue | Select-Object -First 1
+
+  Expected output:
+    C:\Users\kajal\stable-diffusion-webui\webui-user.bat
+
+  If no output: Installation not found
+    → Run: python setup_stable_diffusion.py (from Section 3)
+
+STEP 2B: Navigate to SD Installation Directory
+
+  Copy and paste:
+
+    cd "$env:USERPROFILE\stable-diffusion-webui"
+
+  Verify you see files like:
+    - webui-user.bat
+    - launch.py
+    - requirements.txt
+
+STEP 2C: Launch Stable Diffusion WebUI
+
+  IMPORTANT: Use this exact command to keep it running:
+
+    .\webui-user.bat
+
+  Or for persistent background mode:
+
+    Start-Process -FilePath ".\webui-user.bat" -NoNewWindow
+
+  What happens:
+    1. Console window opens
+    2. Python processes start
+    3. Models begin loading
+    4. Server initializes
+    5. Port 7860 becomes active
+
+  Wait for message like:
+    "Running on http://127.0.0.1:7860"
+
+  Startup time: 1-3 minutes (models loading)
+
+  KEEP THIS WINDOW OPEN - Do not close it!
+
+================================================================================
+SECTION 3: VERIFY API CONNECTION (5 MINUTES)
+================================================================================
+
+OPEN A NEW TERMINAL (leave WebUI running):
+
+  In VS Code:
+    + Button to open new terminal
+
+  Or new PowerShell window
+
+STEP 3A: Navigate to Project (in NEW terminal)
+
+  Copy and paste:
+
+    cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+
+STEP 3B: Activate venv (in NEW terminal)
+
+  PowerShell:
+    .\venv\Scripts\Activate.ps1
+
+STEP 3C: Test Port 7860 Connection
+
+  Copy and paste:
+
+    Test-NetConnection -ComputerName localhost -Port 7860 -InformationLevel Quiet
+
+  Expected output:
+    True
+
+  If output is False:
+    - WebUI not running
+    - Go back to Step 2C
+    - Wait for "Running on http://127.0.0.1:7860"
+
+STEP 3D: Test API Endpoints
+
+  Copy and paste:
+
+    python -c "import requests; r = requests.get('http://localhost:7860/api/sd-models', timeout=10); print(f'Status: {r.status_code}'); print(f'Response: {r.text[:100]}')"
+
+  Expected output:
+    Status: 200
+    Response: (some JSON data)
+
+  If timeout or 0 status:
+    - Wait longer for WebUI to fully load
+    - Check webui-user.bat window for errors
+    - Retry after 30 seconds
+
+STEP 3E: Check Ollama (Should Still Be Running)
+
+  Copy and paste:
+
+    Test-NetConnection -ComputerName localhost -Port 11434 -InformationLevel Quiet
+
+  Expected output:
+    True
+
+  If False:
+    - Ollama crashed
+    - Start: ollama serve (in another terminal)
+
+================================================================================
+SECTION 4: VERIFY ORCHESTRATION CONNECTION (10 MINUTES)
+================================================================================
+
+STEP 4A: Run Orchestration Verification Script
+
+  Create file: verify_orchestration.py
+
+  Content:
+    ===================================
+    import socket
+    import requests
+    import sys
+
+    print("="*80)
+    print("  ORCHESTRATION VERIFICATION")
+    print("="*80)
+
+    # Check Ollama
+    print("\n[CHECK] Ollama on port 11434")
+    try:
+        r = requests.get("http://localhost:11434/api/tags", timeout=10)
+        if r.status_code == 200:
+            print("[OK] Ollama responding")
+        else:
+            print(f"[WARN] Ollama status {r.status_code}")
+    except:
+        print("[FAIL] Ollama not responding")
+        sys.exit(1)
+
+    # Check Stable Diffusion
+    print("\n[CHECK] Stable Diffusion on port 7860")
+    try:
+        r = requests.get("http://localhost:7860/api/sd-models", timeout=10)
+        if r.status_code == 200:
+            print("[OK] Stable Diffusion responding")
+        else:
+            print(f"[WARN] SD status {r.status_code}")
+    except:
+        print("[FAIL] Stable Diffusion not responding")
+        sys.exit(1)
+
+    print("\n[OK] Both services ready!")
+    print("[OK] Orchestration can proceed")
+    ===================================
+
+  Or copy from: verify_orchestration.py (if it exists)
+
+STEP 4B: Run the Verification Script
+
+  Copy and paste:
+
+    python verify_orchestration.py
+
+  Expected output:
+    [CHECK] Ollama on port 11434
+    [OK] Ollama responding
+    
+    [CHECK] Stable Diffusion on port 7860
+    [OK] Stable Diffusion responding
+    
+    [OK] Both services ready!
+    [OK] Orchestration can proceed
+
+  If any FAIL:
+    - Check webui-user.bat is still running
+    - Check ollama.exe in Task Manager
+    - Verify no port conflicts
+    - Retry after 30 seconds
+
+================================================================================
+SECTION 5: RESUME ORCHESTRATION (2 COMMANDS)
+================================================================================
+
+STEP 5A: Run Setup Stable Diffusion Script (if needed)
+
+  Only if setup_stable_diffusion.py hasn't been run:
+
+    python setup_stable_diffusion.py
+
+  This script:
+    ✓ Verifies port 7860 responsive
+    ✓ Tests API endpoints
+    ✓ Confirms service ready
+    ✓ Shows "SUCCESS" if all OK
+
+  Expected output:
+    [OK] Installation: Complete
+    [OK] Service: Running on http://127.0.0.1:7860
+    [OK] API: Responding on port 7860
+
+STEP 5B: Generate Your First Video
+
+  Copy and paste:
+
+    python auto_generate.py "haunted mansion mystery"
+
+  What happens:
+    1. Detects Ollama on 11434 ✓
+    2. Detects Stable Diffusion on 7860 ✓
+    3. Generates script (Ollama)
+    4. Generates image (Stable Diffusion)
+    5. Generates narration (Edge-TTS)
+    6. Creates video (MoviePy)
+    7. Exports to ./output/
+
+  Expected total time: 5-10 minutes
+
+  Success indicator:
+    File created: ./output/YYYYMMDD_HHMMSS_final.mp4
+
+================================================================================
+COMPLETE COMMAND SEQUENCE (COPY-PASTE ORDER)
+================================================================================
+
+TERMINAL 1 (Environment Setup):
+
+  1. cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+  2. python --version
+  3. python -m venv venv
+  4. .\venv\Scripts\Activate.ps1
+  5. python -m pip install --upgrade pip setuptools wheel
+  6. python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+  7. python -m pip install requests --upgrade
+  8. python -m pip install numpy pillow edge-tts moviepy psutil --upgrade
+  9. python -m pip install -r requirements.txt --upgrade
+  10. python check_environment.py
+
+TERMINAL 2 (Stable Diffusion Launch):
+
+  1. Get-ChildItem -Path $env:USERPROFILE -Recurse -Filter "webui-user.bat" -ErrorAction SilentlyContinue | Select-Object -First 1
+  2. cd "$env:USERPROFILE\stable-diffusion-webui"
+  3. .\webui-user.bat
+  
+  [KEEP THIS TERMINAL OPEN - DO NOT CLOSE]
+  [WAIT FOR: "Running on http://127.0.0.1:7860"]
+
+TERMINAL 3 (Verification & Orchestration):
+
+  1. cd "C:\Users\kajal\OneDrive\Desktop\New folder\ai-video-factory"
+  2. .\venv\Scripts\Activate.ps1
+  3. Test-NetConnection -ComputerName localhost -Port 7860 -InformationLevel Quiet
+  4. Test-NetConnection -ComputerName localhost -Port 11434 -InformationLevel Quiet
+  5. python verify_orchestration.py
+  6. python auto_generate.py "haunted mansion mystery"
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+ERROR: "python not found"
+  → Not in PATH
+  → Reinstall Python and check "Add to PATH"
+  → Or use full path: C:\Python310\python.exe
+
+ERROR: "requests not found"
+  → Activate venv first: .\venv\Scripts\Activate.ps1
+  → Retry: python -m pip install requests
+
+ERROR: "CUDA not found"
+  → Normal if no NVIDIA GPU
+  → PyTorch will use CPU (slower but works)
+  → Proceed anyway
+
+ERROR: "Port 7860 not responding"
+  → WebUI still loading
+  → Check webui-user.bat window
+  → Wait 2-3 minutes
+  → Look for "Running on http://127.0.0.1:7860"
+
+ERROR: "Connection refused"
+  → Another process using port 7860
+  → Or Stable Diffusion crashed
+  → Restart: .\webui-user.bat
+
+ERROR: "Setup script timeout"
+  → Services taking longer to respond
+  → Increase timeout in setup_stable_diffusion.py
+  → Or manually verify ports with Test-NetConnection
+
+================================================================================
+SUCCESS CHECKLIST
+================================================================================
+
+After completing all steps, you should have:
+
+  ✓ Python 3.10.6 active in venv
+  ✓ PyTorch installed from cu121 index
+  ✓ requests library installed and verified
+  ✓ All dependencies installed (numpy, pillow, edge-tts, moviepy, psutil)
+  ✓ Stable Diffusion WebUI running on port 7860
+  ✓ Ollama still running on port 11434
+  ✓ Both services responding to API requests
+  ✓ verify_orchestration.py shows both services ready
+  ✓ First video generated successfully
+  ✓ Output file in ./output/ directory
+
+WHEN ALL CHECKS PASS:
+
+  Your orchestration loop is fully restored!
+  You can now generate videos continuously.
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+Keep services warm for multiple videos:
+
+  1. Leave webui-user.bat window open
+  2. Leave Ollama running (ollama serve)
+  3. Generate videos:
+     
+     python auto_generate.py "topic 1"
+     python auto_generate.py "topic 2"
+     python auto_generate.py "topic 3"
+
+  Each video: 3-6 minutes (warm services)
+
+Or use batch automation:
+
+  run_full_pipeline.bat "topic 1"
+  run_full_pipeline.bat "topic 2"
+
+Your complete orchestration is now live and ready! 🎬
+
+---
+Status: ORCHESTRATION GUIDE COMPLETE
+Next Action: Execute commands in section order

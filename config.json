@@ -1,0 +1,71 @@
+{
+  "system": {
+    "cpu": "Intel i7-1195G7",
+    "ram_gb": 16,
+    "gpu": "Intel Iris Xe Graphics",
+    "vram_gb": 0,
+    "integrated_graphics": true
+  },
+  "services": {
+    "ollama": {
+      "url": "http://localhost:11434",
+      "model": "llama3",
+      "enabled": true,
+      "timeout": 120
+    },
+    "stable_diffusion": {
+      "type": "local",
+      "url": "http://localhost:7860",
+      "auto_detect": true,
+      "fallback_ports": [7860, 7861, 7862],
+      "enabled": true,
+      "timeout": 300,
+      "sampler": "DPM++ 2M Karras",
+      "steps": 20,
+      "cfg_scale": 7.0,
+      "resolution": [768, 432],
+      "controlnet": {
+        "enabled": true,
+        "module": "canny",
+        "model": "control_v11p_sd15_canny [d14c016b]",
+        "weight": 0.75
+      },
+      "deforum": {
+        "enabled": false,
+        "max_frames": 24,
+        "fps": 12
+      }
+    }
+  },
+  "pipeline": {
+    "mode": "2d_motion_graphic",
+    "visual_mode": "ken_burns",
+    "motion_engine": "ken_burns",
+    "effects": {
+      "zoom_in": true,
+      "zoom_out": true,
+      "pan_left": true,
+      "pan_right": true,
+      "pan_up": true,
+      "duration_per_frame": 3.0
+    }
+  },
+  "memory": {
+    "max_ram_mb": 8192,
+    "batch_size": 1,
+    "enable_cpu_threading": true,
+    "gc_interval": 1,
+    "aggressive_cleanup": true,
+    "num_threads": 4
+  },
+  "output": {
+    "format": "mp4",
+    "codec": "libx264",
+    "audio_codec": "aac",
+    "bitrate": "4M",
+    "fps": 24,
+    "pixel_format": "yuv420p",
+    "preset": "medium",
+    "crf": 23
+  }
+}

@@ -1,0 +1,475 @@
+================================================================================
+STABLE DIFFUSION REPOSITORY CLONE ERROR - COMPLETE FIX GUIDE
+RuntimeError: Couldn't clone Stable Diffusion (Error code 128)
+================================================================================
+
+YOUR PROBLEM:
+  Error: "RuntimeError: Couldn't clone Stable Diffusion"
+  Repository: https://github.com/Stability-AI/stablediffusion.git
+  Status: NO LONGER AVAILABLE
+  Error Code: 128 (Git clone failed)
+
+ROOT CAUSE:
+  - Original repository moved/deleted by Stability AI
+  - WebUI tries to clone unavailable repository on startup
+  - Corrupted repositories/ folder prevents retry
+  - WebUI can't proceed without valid repository
+
+YOUR SOLUTION:
+  Three approaches provided (pick one):
+  1. DELETE corrupted folder + SWITCH to dev branch (RECOMMENDED)
+  2. UPDATE environment variable in webui-user.bat
+  3. MANUAL git configuration
+
+================================================================================
+SOLUTION 1: DELETE CORRUPTED FOLDER + SWITCH BRANCH (RECOMMENDED)
+================================================================================
+
+This is the cleanest and most reliable fix.
+
+STEP 1A: Delete Corrupted Repository Folder
+===========================================
+
+Location: C:\Users\kajal\stable-diffusion-webui\repositories\stable-diffusion-stability-ai
+
+Method 1 (PowerShell):
+
+  cd "C:\Users\kajal\stable-diffusion-webui\repositories"
+  Remove-Item -Recurse -Force "stable-diffusion-stability-ai" -ErrorAction SilentlyContinue
+  dir
+
+  Expected output shows folder is gone
+
+Method 2 (Windows Explorer):
+
+  1. Open File Explorer
+  2. Navigate to: C:\Users\kajal\stable-diffusion-webui\repositories\
+  3. Find: stable-diffusion-stability-ai (if it exists)
+  4. Right-click → Delete
+  5. Empty Recycle Bin
+
+Method 3 (Command Prompt):
+
+  cd C:\Users\kajal\stable-diffusion-webui\repositories
+  rmdir /s /q stable-diffusion-stability-ai
+  dir
+
+Verify Success:
+  ls -Name (in repositories folder)
+  Should show ONLY: stable-diffusion-webui-assets
+  Should NOT show: stable-diffusion-stability-ai
+
+---
+
+STEP 1B: Switch to Dev Branch (Contains Updated URLs)
+=====================================================
+
+The dev branch includes fixes for the broken Stability AI repository URL.
+
+Location: C:\Users\kajal\stable-diffusion-webui
+
+Command:
+
+  cd "C:\Users\kajal\stable-diffusion-webui"
+  git branch -r
+
+  This shows available remote branches
+
+Look for: "origin/dev" in the output
+
+Then switch:
+
+  git checkout dev
+
+Expected output:
+  Switched to branch 'dev'
+  Your branch is up to date with 'origin/dev'.
+
+---
+
+STEP 1C: Verify the Updated Repository URL
+
+After switching to dev branch, the configuration will use:
+  https://github.com/w-e-w/stablediffusion.git
+
+Instead of broken:
+  https://github.com/Stability-AI/stablediffusion.git
+
+Verify:
+
+  cd repositories
+  cat .gitmodules (on Linux/Mac)
+  type .gitmodules (on Windows PowerShell)
+
+Should show:
+  [submodule "stablediffusion"]
+    path = stablediffusion
+    url = https://github.com/w-e-w/stablediffusion.git
+
+---
+
+STEP 1D: Clean and Re-Initialize Submodules
+
+  cd "C:\Users\kajal\stable-diffusion-webui"
+  git submodule update --init --recursive --force
+  git submodule sync --recursive
+
+This pulls the updated repository with correct URL.
+
+---
+
+STEP 1E: Launch WebUI
+
+After completing steps 1A-1D:
+
+  .\webui-user.bat
+
+Expected result:
+  WebUI starts successfully
+  No "Couldn't clone Stable Diffusion" error
+  Running on http://127.0.0.1:7860
+
+---
+
+SUMMARY OF SOLUTION 1:
+  ✓ Delete corrupted folder
+  ✓ Switch to dev branch
+  ✓ Update git submodules
+  ✓ Launch WebUI
+  Result: Uses new mirror URL automatically
+
+================================================================================
+SOLUTION 2: UPDATE ENVIRONMENT VARIABLE IN WEBUI-USER.BAT
+================================================================================
+
+This manually tells WebUI to use the mirror repository.
+
+STEP 2A: Edit webui-user.bat
+=============================
+
+Location: C:\Users\kajal\stable-diffusion-webui\webui-user.bat
+
+Open with: Notepad or VS Code
+
+Find this section (around line 50):
+
+  set COMMANDLINE_ARGS=--api --skip-torch-cuda-test --precision full --no-half --use-cpu all
+
+Add BEFORE this line (before COMMANDLINE_ARGS):
+
+  REM Override Stable Diffusion repository URL to use mirror
+  set STABLE_DIFFUSION_REPO=https://github.com/w-e-w/stablediffusion.git
+
+Your file should now have:
+
+  REM Override Stable Diffusion repository URL to use mirror
+  set STABLE_DIFFUSION_REPO=https://github.com/w-e-w/stablediffusion.git
+
+  set COMMANDLINE_ARGS=--api --skip-torch-cuda-test --precision full --no-half --use-cpu all
+
+STEP 2B: Save the File
+
+  Ctrl+S (in text editor)
+
+STEP 2C: Delete Corrupted Folder (Still Required)
+
+Even with the environment variable set, the corrupted folder must be deleted:
+
+  cd "C:\Users\kajal\stable-diffusion-webui\repositories"
+  Remove-Item -Recurse -Force "stable-diffusion-stability-ai" -ErrorAction SilentlyContinue
+
+STEP 2D: Launch WebUI
+
+  .\webui-user.bat
+
+Expected result:
+  WebUI reads STABLE_DIFFUSION_REPO variable
+  Clones from new mirror: https://github.com/w-e-w/stablediffusion.git
+  Starts successfully on http://127.0.0.1:7860
+
+---
+
+SUMMARY OF SOLUTION 2:
+  ✓ Edit webui-user.bat
+  ✓ Add STABLE_DIFFUSION_REPO environment variable
+  ✓ Delete corrupted folder
+  ✓ Launch WebUI
+  Result: Uses specified mirror URL
+
+================================================================================
+SOLUTION 3: MANUAL GIT CONFIGURATION
+================================================================================
+
+Advanced fix using git configuration directly.
+
+STEP 3A: Delete Corrupted Folder
+
+  cd "C:\Users\kajal\stable-diffusion-webui\repositories"
+  Remove-Item -Recurse -Force "stable-diffusion-stability-ai" -ErrorAction SilentlyContinue
+
+STEP 3B: Configure Git Submodule URL
+
+  cd "C:\Users\kajal\stable-diffusion-webui"
+  git config submodule.stablediffusion.url https://github.com/w-e-w/stablediffusion.git
+
+This permanently updates the local git configuration.
+
+STEP 3C: Update Submodules
+
+  git submodule sync --recursive
+  git submodule update --init --recursive --force
+
+STEP 3D: Verify Configuration
+
+  cat .git/config (or: Get-Content .git\config in PowerShell)
+
+Should show:
+  [submodule "stablediffusion"]
+    url = https://github.com/w-e-w/stablediffusion.git
+
+STEP 3E: Launch WebUI
+
+  .\webui-user.bat
+
+Expected result:
+  Uses configured git URL
+  No clone error
+  Running on http://127.0.0.1:7860
+
+---
+
+SUMMARY OF SOLUTION 3:
+  ✓ Delete corrupted folder
+  ✓ Configure git submodule URL
+  ✓ Sync submodules
+  ✓ Launch WebUI
+  Result: Git configuration handles mirror URL
+
+================================================================================
+QUICK REFERENCE - COPY & PASTE COMMANDS
+================================================================================
+
+FASTEST FIX (Solution 1 - Recommended):
+
+  cd "C:\Users\kajal\stable-diffusion-webui"
+  Remove-Item -Recurse -Force repositories\stable-diffusion-stability-ai -ErrorAction SilentlyContinue
+  git checkout dev
+  git submodule update --init --recursive --force
+  git submodule sync --recursive
+  .\webui-user.bat
+
+---
+
+ALTERNATIVE FIX (Solution 2 - Edit webui-user.bat):
+
+  # Step 1: Delete corrupted folder
+  cd "C:\Users\kajal\stable-diffusion-webui"
+  Remove-Item -Recurse -Force repositories\stable-diffusion-stability-ai -ErrorAction SilentlyContinue
+
+  # Step 2: Edit webui-user.bat (use Notepad)
+  # Add this line BEFORE COMMANDLINE_ARGS:
+  # set STABLE_DIFFUSION_REPO=https://github.com/w-e-w/stablediffusion.git
+
+  # Step 3: Launch
+  .\webui-user.bat
+
+---
+
+ADVANCED FIX (Solution 3 - Git Configuration):
+
+  cd "C:\Users\kajal\stable-diffusion-webui"
+  Remove-Item -Recurse -Force repositories\stable-diffusion-stability-ai -ErrorAction SilentlyContinue
+  git config submodule.stablediffusion.url https://github.com/w-e-w/stablediffusion.git
+  git submodule sync --recursive
+  git submodule update --init --recursive --force
+  .\webui-user.bat
+
+================================================================================
+WHICH SOLUTION TO CHOOSE?
+================================================================================
+
+RECOMMENDATION: Use Solution 1 (dev branch)
+
+Advantages:
+  ✓ Official fix from AUTOMATIC1111 maintainers
+  ✓ Automatic handling of mirror URL
+  ✓ No manual configuration needed
+  ✓ Future updates already included
+  ✓ Most reliable long-term
+
+Use Solution 2 if:
+  - You want to stay on main branch
+  - You prefer manual control over repository URL
+  - You're comfortable editing batch files
+
+Use Solution 3 if:
+  - You're comfortable with git configuration
+  - You want permanent git-level solution
+  - You prefer version control approach
+
+================================================================================
+STEP-BY-STEP WALKTHROUGH (Solution 1 - Recommended)
+================================================================================
+
+Step 1: Open PowerShell
+
+  Start Menu → Search: PowerShell
+  Click: Windows PowerShell
+
+Step 2: Navigate to WebUI Directory
+
+  Copy & Paste:
+    cd "C:\Users\kajal\stable-diffusion-webui"
+
+  Press: Enter
+
+Step 3: Delete Corrupted Repository
+
+  Copy & Paste:
+    Remove-Item -Recurse -Force repositories\stable-diffusion-stability-ai -ErrorAction SilentlyContinue
+
+  Press: Enter
+
+  Expected:
+    (no output = success, folder deleted)
+
+Step 4: Switch to Dev Branch
+
+  Copy & Paste:
+    git checkout dev
+
+  Press: Enter
+
+  Expected Output:
+    Switched to branch 'dev'
+    Your branch is up to date with 'origin/dev'.
+
+Step 5: Update Submodules with New URL
+
+  Copy & Paste:
+    git submodule update --init --recursive --force
+
+  Press: Enter
+
+  Expected Output:
+    Cloning into 'repositories/stablediffusion'...
+    (fetching from w-e-w/stablediffusion mirror)
+
+Step 6: Sync Submodules
+
+  Copy & Paste:
+    git submodule sync --recursive
+
+  Press: Enter
+
+Step 7: Launch WebUI
+
+  Copy & Paste:
+    .\webui-user.bat
+
+  Press: Enter
+
+  Expected Output:
+    (WebUI console opens)
+    (models loading)
+    "Running on http://127.0.0.1:7860" ← SUCCESS
+
+================================================================================
+VERIFICATION - CONFIRM THE FIX WORKED
+================================================================================
+
+Success Indicators:
+
+  ✓ No "RuntimeError: Couldn't clone Stable Diffusion" error
+  ✓ No "Error code 128" message
+  ✓ WebUI console shows: "Running on http://127.0.0.1:7860"
+  ✓ No Git-related errors in console output
+
+In Browser:
+
+  Open: http://127.0.0.1:7860
+  Should show: Stable Diffusion Web UI interface
+
+In PowerShell (Verify Repository):
+
+  cd "C:\Users\kajal\stable-diffusion-webui\repositories\stablediffusion"
+  git remote -v
+
+  Should show:
+    origin  https://github.com/w-e-w/stablediffusion.git (fetch)
+    origin  https://github.com/w-e-w/stablediffusion.git (push)
+
+If you see:
+    origin  https://github.com/Stability-AI/stablediffusion.git
+
+Then Solution 1 didn't complete fully. Retry from Step 4.
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Problem: "Permission denied" when deleting folder
+
+  Solution:
+    1. Close WebUI completely
+    2. Close any Python processes in Task Manager
+    3. Restart PowerShell
+    4. Retry delete command
+
+---
+
+Problem: "git checkout dev" says branch doesn't exist
+
+  Solution:
+    Run: git fetch --all
+    Then: git checkout dev
+
+---
+
+Problem: "git submodule update" hangs or times out
+
+  Solution:
+    1. Press Ctrl+C to stop
+    2. Check internet connection
+    3. Retry: git submodule update --init --recursive --force
+
+---
+
+Problem: WebUI still shows clone error
+
+  Solution:
+    1. Verify corrupted folder is fully deleted
+    2. Run: git status (check if clean)
+    3. Try Solution 2 (environment variable) as backup
+    4. Or retry full Solution 1 sequence
+
+---
+
+Problem: Port 7860 already in use
+
+  Solution:
+    This is different error (not the clone error)
+    Close other WebUI instances first
+    Or change port in webui-user.bat: add --port 7861
+
+================================================================================
+RECOMMENDED FIX - COPY & PASTE NOW
+================================================================================
+
+Open PowerShell and paste this complete command:
+
+cd "C:\Users\kajal\stable-diffusion-webui"; Remove-Item -Recurse -Force repositories\stable-diffusion-stability-ai -ErrorAction SilentlyContinue; git checkout dev; git submodule update --init --recursive --force; git submodule sync --recursive; .\webui-user.bat
+
+This command:
+  1. Deletes corrupted folder
+  2. Switches to dev branch (with updated URLs)
+  3. Updates submodules with new mirror URL
+  4. Syncs all submodules
+  5. Launches WebUI
+
+Expected result: WebUI running on http://127.0.0.1:7860
+
+---
+Status: THREE SOLUTIONS PROVIDED
+Recommended: Solution 1 (dev branch switch)
+Next Action: Choose solution and execute commands above
